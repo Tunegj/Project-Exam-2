@@ -105,6 +105,13 @@ export async function updateVenue(id: string, venue: VenueInput, token: string):
   return res.data;
 }
 
+export async function deleteVenue(id: string, token: string): Promise<void> {
+  await apiFetch<void>(`/holidaze/venues/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    token,
+  });
+}
+
 /**
  * Turns a venue from the API into starting values for VenueForm.
  * Keeps only the fields the form edits

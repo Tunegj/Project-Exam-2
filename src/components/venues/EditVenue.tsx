@@ -2,9 +2,10 @@
 
 import { useAuth } from "@/context/AuthContext";
 import { getVenue, toVenueInput, updateVenue } from "@/lib/venues";
-import { VenueDetails, VenueInput } from "@/types/api";
+import type { VenueDetails, VenueInput } from "@/types/api";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import DeleteVenueButton from "./DeleteVenueButton";
 import VenueForm from "./VenueForm";
 
 type EditVenueProps = {
@@ -52,10 +53,20 @@ export default function EditVenue({ id }: EditVenueProps) {
   }
 
   return (
-    <VenueForm
-      initialValues={toVenueInput(venue)}
-      submitLabel="Save changes"
-      onSubmit={handleUpdate}
-    />
+    <>
+      <VenueForm
+        initialValues={toVenueInput(venue)}
+        submitLabel="Save changes"
+        onSubmit={handleUpdate}
+      />
+
+      <section aria-labelledby="danger-zone" className="border-muted/20 mt-12 border-t pt-8">
+        <h2 id="danger-zone" className="mb-2 text-2xl">
+          Delete venue
+        </h2>
+        <p className="text-muted mb-4">Guests won't be able to find or book it anymore.</p>
+        <DeleteVenueButton venueId={venue.id} venueName={venue.name} />
+      </section>
+    </>
   );
 }

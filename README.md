@@ -108,6 +108,7 @@ See AI_LOG.md for a detailed log of how I used AI to help me solve problems and 
 ## Future Improvements
 
 - Guests can rate past stays (needs a review endpoint)
+- Owners can disable their venues
 
 ## Testing & Validation
 
