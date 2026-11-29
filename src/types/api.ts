@@ -68,6 +68,11 @@ export type VenueBooking = {
   dateFrom: string;
   dateTo: string;
   guests: number;
+  customer?: {
+    name: string;
+    email: string;
+    avatar?: Media;
+  };
 };
 
 export type VenueDetails = Venue & {
