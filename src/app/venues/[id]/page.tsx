@@ -14,6 +14,7 @@ import { cache } from "react";
 
 type VenuePageProps = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ created?: string }>;
 };
 
 /** Gets the venue once per request, or shows the 404 page if it doesn't exist. */
@@ -36,8 +37,9 @@ export async function generateMetadata({ params }: VenuePageProps): Promise<Meta
   };
 }
 
-export default async function VenuePage({ params }: VenuePageProps) {
+export default async function VenuePage({ params, searchParams }: VenuePageProps) {
   const { id } = await params;
+  const { created } = await searchParams;
   const venue = await loadVenue(id);
   const { city, country } = venue.location;
   const place = [city, country].filter(Boolean).join(", ") || "Location unkown";
@@ -45,6 +47,14 @@ export default async function VenuePage({ params }: VenuePageProps) {
   return (
     <main className="mx-auto max-w-7xl px-4 py-12">
       <BackLink fallbackHref="/venues" />
+      {created === "1" && (
+        <p
+          role="status"
+          className="bg-sage/10 text-navy border-sage mt-4 rounded-lg border px-4 py-3"
+        >
+          Your venue has been created.
+        </p>
+      )}
       <h1 className="mb-2 text-4xl">{venue.name}</h1>
       <p className="text-muted mb-6 flex items-center gap-1">
         <MapPin aria-hidden className="size-4" />

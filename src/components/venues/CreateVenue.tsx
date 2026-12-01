@@ -27,7 +27,7 @@ export default function CreateVenue() {
    */
   async function handleCreate(venue: VenueInput) {
     const created = await createVenue(venue, token);
-    router.push(`/venues/${created.id}`);
+    router.push(`/venues/${created.id}?created=1`);
   }
 
   return <VenueForm submitLabel="Create venue" onSubmit={handleCreate} />;
