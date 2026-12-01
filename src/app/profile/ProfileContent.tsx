@@ -7,10 +7,10 @@ import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
 import { getProfile } from "@/lib/profile";
-import type { Media, Profile } from "@/types/api";
+import type { Profile } from "@/types/api";
 import NextImage from "next/image";
 import { useEffect, useState } from "react";
-import EditAvatarForm from "./EditAvatarForm";
+import EditProfileForm from "./EditProfileForm";
 
 export default function ProfileContent() {
   const { user, updateUser } = useAuth();
@@ -28,9 +28,9 @@ export default function ProfileContent() {
       });
   }, [user?.name, user?.accessToken]);
 
-  function handleAvatarSaved(avatar: Media) {
-    setProfile((prev) => (prev ? { ...prev, avatar } : prev));
-    updateUser({ avatar });
+  function handleProfileSaved(updated: Profile) {
+    setProfile(updated);
+    updateUser({ avatar: updated.avatar });
     setIsEditing(false);
   }
 
@@ -73,17 +73,18 @@ export default function ProfileContent() {
             {profile.venueManager ? "Venue manager" : "Customer"}
           </p>
 
+          {profile.bio && <p className="text-navy mt-4 max-w-prose">{profile.bio}</p>}
+
           {isEditing ? (
-            <EditAvatarForm
-              name={user.name}
+            <EditProfileForm
+              profile={profile}
               token={user.accessToken}
-              currentAvatar={profile.avatar}
-              onSaved={handleAvatarSaved}
+              onSaved={handleProfileSaved}
               onCancel={() => setIsEditing(false)}
             />
           ) : (
             <Button variant="secondary" className="mt-6" onClick={() => setIsEditing(true)}>
-              Edit avatar
+              Edit profile
             </Button>
           )}
         </div>

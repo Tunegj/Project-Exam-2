@@ -6,10 +6,15 @@ export type Media = {
 export type Profile = {
   name: string;
   email: string;
-  bio: string | null;
+  bio?: string | null;
   avatar: Media | null;
   banner: Media | null;
   venueManager: boolean;
+};
+
+export type UpdateProfileData = {
+  avatar?: Media;
+  bio?: string;
 };
 
 export type ApiResponse<T> = {

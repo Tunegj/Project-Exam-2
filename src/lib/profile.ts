@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/api";
-import type { Profile, UpdateAvatarData, Media, ApiResponse } from "@/types/api";
+import type { ApiResponse, Profile, UpdateProfileData } from "@/types/api";
 
 /**
  * Gets one Holidaze profile by name
@@ -18,21 +18,21 @@ export async function getProfile(name: string, token: string): Promise<Profile> 
 }
 
 /**
- * Updates the avatar of the logged-in user's profile.
+ * Updates the logged in user's profile. Only the fields you send are changed.
  *
  * @param name - The profile name (also the id in the URL)
- * @param avatar - New avatar, the `url` must be a public image, `alt` under 120 characters.
+ * @param data - Fields to change, e.g. avatar and/or bio
  * @param token - The logged in user's access token.
  * @returns The updated profile
  * @throws {ApiError} If the request fails, e.g 400 for a broke image url */
-export async function updateAvatar(name: string, avatar: Media, token: string): Promise<Profile> {
+export async function updateProfile(
+  name: string,
+  data: UpdateProfileData,
+  token: string,
+): Promise<Profile> {
   const json = await apiFetch<ApiResponse<Profile>>(
     `/holidaze/profiles/${encodeURIComponent(name)}`,
-    {
-      method: "PUT",
-      token,
-      body: JSON.stringify({ avatar }),
-    },
+    { method: "PUT", token, body: JSON.stringify(data) },
   );
   return json.data;
 }
