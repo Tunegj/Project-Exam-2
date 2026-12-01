@@ -1,6 +1,11 @@
 export type FooterLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: FooterLink[] };
 
+/**
+ * Returns the footer link groups for the current user.
+ * @param user - The logged-in user, or null for a guest.
+ * @returns The link groups to show, in display order.
+ */
 export function getFooterGroups(user: { venueManager?: boolean } | null): FooterGroup[] {
   const explore: FooterGroup = {
     title: "Explore",

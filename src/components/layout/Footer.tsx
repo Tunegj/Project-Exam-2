@@ -5,6 +5,9 @@ import { useAuth } from "@/context/AuthContext";
 import { Send } from "lucide-react";
 import NextLink from "next/link";
 
+/**
+ * Site footer. Shows different link groups for guests, customers and venue managers.
+ */
 export default function Footer() {
   const { user } = useAuth();
   const groups = getFooterGroups(user);

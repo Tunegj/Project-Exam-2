@@ -1,5 +1,6 @@
 import BookingCard from "@/components/bookings/BookingCard";
 import Avatar from "@/components/ui/Avatar";
+import BackLink from "@/components/ui/BackLink";
 import VenueAmenities from "@/components/venues/VenueAmenities";
 import VenueDescription from "@/components/venues/VenueDescription";
 import VenueGallery from "@/components/venues/VenueGallery";
@@ -43,6 +44,7 @@ export default async function VenuePage({ params }: VenuePageProps) {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-12">
+      <BackLink fallbackHref="/venues" />
       <h1 className="mb-2 text-4xl">{venue.name}</h1>
       <p className="text-muted mb-6 flex items-center gap-1">
         <MapPin aria-hidden className="size-4" />

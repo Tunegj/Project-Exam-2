@@ -4,6 +4,7 @@ import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
 import { getVenue } from "@/lib/venues";
 import type { VenueDetails } from "@/types/api";
+import { ArrowLeft } from "lucide-react";
 import NextLink from "next/link";
 import { useEffect, useState } from "react";
 import VenueBookingCard from "../bookings/VenueBookingCard";
@@ -64,7 +65,11 @@ export default function VenueBookings({ venueId }: VenueBookingProps) {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-8">
-      <NextLink href={`/venues/${venue.id}`} className="text-coastal underline">
+      <NextLink
+        href={`/venues/${venue.id}`}
+        className="text-muted hover:text-navy inline-flex items-center gap-3 py-2 text-sm"
+      >
+        <ArrowLeft aria-hidden="true" className="size-5" />
         Back to venue
       </NextLink>
 
