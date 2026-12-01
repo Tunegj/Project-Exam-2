@@ -1,20 +1,18 @@
 import BackLink from "@/components/ui/BackLink";
 import EditVenue from "@/components/venues/EditVenue";
+import type { Metadata } from "next";
 
-export const metadata = { title: "Edit venue | Holidaze" };
+export const metadata: Metadata = { title: "Edit venue | Holidaze" };
 
-type EditVenueProps = {
-  params: Promise<{ id: string }>;
-};
-
-export default async function EditVenuePage({ params }: EditVenueProps) {
+/** Edit venue page. Only the venue's owner can use the form. */
+export default async function EditVenuePage({ params }: PageProps<"/venues/[id]/edit">) {
   const { id } = await params;
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-10">
-      <BackLink fallbackHref="/venues" />
-      <h1 className="text-navy text-4xl">Edit venue</h1>
+    <div className="mx-auto max-w-2xl py-8">
+      <BackLink fallbackHref="/profile" />
+      <h1 className="text-navy mt-4 text-4xl">Edit venue</h1>
       <EditVenue id={id} />
-    </main>
+    </div>
   );
 }

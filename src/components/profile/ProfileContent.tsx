@@ -1,6 +1,7 @@
 "use client";
 
 import ProfileBookings from "@/components/bookings/ProfileBookings";
+import EditProfileForm from "@/components/profile/EditProfileForm";
 import ManagerTabs from "@/components/profile/ManagerTabs";
 import Avatar from "@/components/ui/Avatar";
 import Button from "@/components/ui/Button";
@@ -10,8 +11,11 @@ import { getProfile } from "@/lib/profile";
 import type { Profile } from "@/types/api";
 import NextImage from "next/image";
 import { useEffect, useState } from "react";
-import EditProfileForm from "./EditProfileForm";
 
+/**
+ * Profile page content: banner, avatar, info, bio and edit form.
+ * Venue managers see their venues and bookings in tab; customers see their bookings.
+ */
 export default function ProfileContent() {
   const { user, updateUser } = useAuth();
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -20,12 +24,20 @@ export default function ProfileContent() {
 
   useEffect(() => {
     if (!user) return;
+    let ignore = false;
 
     getProfile(user.name, user.accessToken)
-      .then(setProfile)
+      .then((data) => {
+        if (!ignore) setProfile(data);
+      })
       .catch((err) => {
-        setError(err instanceof ApiError ? err.message : "Could not load your profile");
+        if (ignore) return;
+        setError(err instanceof ApiError ? err.message : "Could not load your profile.");
       });
+
+    return () => {
+      ignore = true;
+    };
   }, [user?.name, user?.accessToken]);
 
   function handleProfileSaved(updated: Profile) {

@@ -28,6 +28,7 @@ const loadVenue = cache(async (id: string) => {
   }
 });
 
+/** Sets the browser tab title and description from the venue. */
 export async function generateMetadata({ params }: VenuePageProps): Promise<Metadata> {
   const { id } = await params;
   const venue = await loadVenue(id);
@@ -38,12 +39,16 @@ export async function generateMetadata({ params }: VenuePageProps): Promise<Meta
   };
 }
 
+/**
+ * Venue page: gallery, details, amenities, host and booking card.
+ * Shows a success message when coming from "Create venue".
+ */
 export default async function VenuePage({ params, searchParams }: VenuePageProps) {
   const { id } = await params;
   const { created } = await searchParams;
   const venue = await loadVenue(id);
   const { city, country } = venue.location;
-  const place = [city, country].filter(Boolean).join(", ") || "Location unkown";
+  const place = [city, country].filter(Boolean).join(", ") || "Location unknown";
 
   return (
     <div className="pt-8 md:pb-8">
@@ -56,7 +61,7 @@ export default async function VenuePage({ params, searchParams }: VenuePageProps
           Your venue has been created.
         </p>
       )}
-      <h1 className="mb-2 text-4xl">{venue.name}</h1>
+      <h1 className="mt-4 mb-2 text-4xl">{venue.name}</h1>
       <p className="text-muted mb-6 flex items-center gap-1">
         <MapPin aria-hidden className="size-4" />
         {place}
@@ -71,7 +76,7 @@ export default async function VenuePage({ params, searchParams }: VenuePageProps
                 aria-hidden
                 className={`text-sand size-5 ${venue.rating > 0 ? "fill-sand" : ""}`}
               />
-              {venue.rating > 0 ? venue.rating.toFixed(1) : "No ratings yet"}
+              {venue.rating > 0 ? venue.rating.toFixed(1) : "No rating yet"}
             </li>
             <li className="flex items-center gap-2">
               <Users aria-hidden className="size-5" />

@@ -1,5 +1,4 @@
 import type { RegisterData } from "@/types/auth";
-import { error } from "console";
 
 export type RegisterFormValues = RegisterData & { confirmPassword: string };
 

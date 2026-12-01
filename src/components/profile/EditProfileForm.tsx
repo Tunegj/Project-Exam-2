@@ -17,6 +17,7 @@ type EditProfileFormProps = {
   onCancel: () => void;
 };
 
+/** Form for editing the logged-in users's avatar and bio. */
 export default function EditProfileForm({
   profile,
   token,
@@ -41,7 +42,7 @@ export default function EditProfileForm({
       );
       onSaved(updated);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not save your profile");
+      setError(err instanceof ApiError ? err.message : "Could not save your profile.");
     } finally {
       setIsSaving(false);
     }

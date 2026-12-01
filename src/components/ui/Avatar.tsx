@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import type { Media } from "@/types/api";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 type AvatarProps = {
   name: string;

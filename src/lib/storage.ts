@@ -1,5 +1,4 @@
 import type { LoginResponse } from "@/types/auth";
-import { Libre_Caslon_Display } from "next/font/google";
 
 const USER_KEY = "holidaze-user";
 

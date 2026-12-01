@@ -1,4 +1,5 @@
 "use client";
+
 import { useDebounce } from "@/hooks/useDebounce";
 import { Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";

@@ -4,19 +4,25 @@ import { getVenues } from "@/lib/venues";
 import NextImage from "next/image";
 import { Suspense } from "react";
 
+/** Fetches and shows the 4 newest venues. */
 async function NewVenues() {
   const { data } = await getVenues(1, 4);
   return <VenueSection title="New venues" venues={data} />;
 }
 
+/** Fetches and shows the 4 highest-rated venues. */
 async function TopRatedVenues() {
   const { data } = await getVenues(1, 4, "rating");
   return <VenueSection title="Top rated venues" venues={data} />;
 }
 
+/**
+ * Home page: hero with search, plus new and top rated venues.
+ * Each section streams in on its own, with a skeleton while loading.
+ */
 export default function HomePage() {
   return (
-    <main className="mx-auto max-w-7xl px-4 py-12">
+    <div className="py-8">
       <section className="relative mb-16 flex min-h-80 items-end overflow-hidden rounded-2xl md:min-h-112">
         <NextImage
           src="/images/hero.jpg"
@@ -42,6 +48,6 @@ export default function HomePage() {
       <Suspense fallback={<VenueSectionSkeleton title="Top rated venues" />}>
         <TopRatedVenues />
       </Suspense>
-    </main>
+    </div>
   );
 }

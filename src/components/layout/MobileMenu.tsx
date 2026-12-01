@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import Button from "../ui/Button";
 import type { LoginResponse } from "@/types/auth";
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import Button from "../ui/Button";
 
 type MobileMenuProps = {
   user: LoginResponse | null;

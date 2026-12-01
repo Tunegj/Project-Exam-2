@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
+/* Fonts: loaded with next/font in layout.tsx*/
 @theme inline {
   --font-sans: var(--font-inter);
   --font-serif: var(--font-dm-serif);
 }
 
+/* Brand colours: use as e.g. bg-navy, text-coastal, border-sand */
 @theme {
   --color-navy: #1e324c;
   --color-coastal: #42677c;
@@ -15,7 +17,20 @@
   --color-muted: #5b6b7d;
 }
 
+/* Base styles: Tailwind classes can still override these. */
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Respect users who have turned off animations */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     @apply bg-ivory text-navy font-sans;
   }
@@ -25,8 +40,15 @@
   h3 {
     @apply font-serif leading-[1.2];
   }
+
+  /* Clear keyboard focus on every link and button */
+  :focus-visible {
+    outline: 2px solid var(--color-coastal);
+    outline-offset: 2px;
+  }
 }
 
+/* React DayPicker: match the calendar to the brand colors */
 .rdp-root {
   --rdp-accent-color: var(--color-coastal);
   --rdp-accent-background-color: color-mix(in srgb, var(--color-coastal) 10%, transparent);
@@ -34,6 +56,7 @@
   --rdp-selected-border: none;
 }
 
+/* Dates that are already booked */
 .rdp-root .booked {
   text-decoration: line-through;
   background-color: var(--color-ivory);

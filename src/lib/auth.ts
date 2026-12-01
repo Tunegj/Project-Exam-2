@@ -1,6 +1,6 @@
-import { apiFetch } from "./api";
 import type { ApiResponse, Profile } from "@/types/api";
-import type { RegisterData, LoginData, LoginResponse } from "@/types/auth";
+import type { LoginData, LoginResponse, RegisterData } from "@/types/auth";
+import { apiFetch } from "./api";
 
 /**
  * Registers a new Holidaze user.

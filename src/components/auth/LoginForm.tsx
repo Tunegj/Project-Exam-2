@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, type ChangeEvent, type SubmitEvent } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import FormField from "@/components/ui/FormField";
+import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
 import { loginUser } from "@/lib/auth";
 import type { LoginData } from "@/types/auth";
-import { useAuth } from "@/context/AuthContext";
+import NextLink from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 
 type LoginErrors = Partial<Record<keyof LoginData, string>>;
 
@@ -37,7 +37,11 @@ export default function LoginForm() {
     if (!values.email.trim()) newErrors.email = "Enter your email.";
     if (!values.password) newErrors.password = "Enter your password.";
     setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
+    const firstError = Object.keys(newErrors)[0];
+    if (firstError) {
+      document.getElementById(firstError)?.focus();
+      return;
+    }
 
     setIsSubmitting(true);
 
@@ -57,7 +61,7 @@ export default function LoginForm() {
   }
 
   return (
-    <>
+    <div className="rounded-xl bg-white p-6">
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         {formError && (
           <p
@@ -92,10 +96,10 @@ export default function LoginForm() {
 
       <p className="mt-6 text-sm">
         No account yet?{" "}
-        <Link href="/register" className="text-coastal font-medium underline">
+        <NextLink href="/register" className="text-coastal font-medium underline">
           Register
-        </Link>
+        </NextLink>
       </p>
-    </>
+    </div>
   );
 }

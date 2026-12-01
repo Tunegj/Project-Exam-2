@@ -1,4 +1,5 @@
 "use client";
+
 import BookingConfirmModal from "@/components/bookings/BookingConfirmModal";
 import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
