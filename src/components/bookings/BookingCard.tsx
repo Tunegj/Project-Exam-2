@@ -24,7 +24,10 @@ export default function BookingCard({
   const isOwner = !!user && user.name === ownerName;
 
   return (
-    <aside id="booking" className="rounded-xl bg-white p-6 shadow-sm md:sticky md:top-8">
+    <aside
+      id="booking"
+      className="min-w-0 scroll-mt-4 rounded-xl bg-white p-4 shadow-sm md:sticky md:top-8 md:p-6"
+    >
       {isOwner ? (
         <h2 className="mb-4 text-2xl">Your venue</h2>
       ) : (

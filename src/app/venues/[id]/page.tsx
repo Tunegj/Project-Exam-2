@@ -1,6 +1,7 @@
 import BookingCard from "@/components/bookings/BookingCard";
 import Avatar from "@/components/ui/Avatar";
 import BackLink from "@/components/ui/BackLink";
+import MobileBookingBar from "@/components/venues/MobileBookingBar";
 import VenueAmenities from "@/components/venues/VenueAmenities";
 import VenueDescription from "@/components/venues/VenueDescription";
 import VenueGallery from "@/components/venues/VenueGallery";
@@ -45,7 +46,7 @@ export default async function VenuePage({ params, searchParams }: VenuePageProps
   const place = [city, country].filter(Boolean).join(", ") || "Location unkown";
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-12">
+    <div className="pt-8 md:pb-8">
       <BackLink fallbackHref="/venues" />
       {created === "1" && (
         <p
@@ -105,6 +106,7 @@ export default async function VenuePage({ params, searchParams }: VenuePageProps
           venueId={venue.id}
         />
       </div>
-    </main>
+      <MobileBookingBar price={venue.price} rating={venue.rating} />
+    </div>
   );
 }
