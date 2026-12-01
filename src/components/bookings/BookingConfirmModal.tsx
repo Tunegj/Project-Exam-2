@@ -14,7 +14,7 @@ type BookingConfirmModalProps = {
 
 /**
  * Pop up that asks the user to confirm a booking.
- * Uses the native dialog element (focus trap, esc to close)
+ * Uses the native dialog element (focus trap, esc to close).
  */
 export default function BookingConfirmModal({
   isOpen,
@@ -50,7 +50,7 @@ export default function BookingConfirmModal({
         </p>
       )}
       <div className="flex justify-end gap-3">
-        <Button variant="secondary" onClick={onClose}>
+        <Button variant="secondary" onClick={onClose} disabled={isLoading}>
           Cancel
         </Button>
         <Button onClick={onConfirm} isLoading={isLoading}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useAuth } from "@/context/AuthContext";
+import { ApiError } from "@/lib/api";
 import { getProfileBookings } from "@/lib/bookings";
 import type { ProfileBooking } from "@/types/api";
 import { startOfDay } from "date-fns";
@@ -11,6 +12,10 @@ import ProfileBookingCard from "./ProfileBookingCard";
 
 type Tab = "upcoming" | "past";
 
+/**
+ * The customers bookings on their profile, split into upcoming and past stays.
+ * Upcoming bookings open a details popup; past ones link to the venue.
+ */
 export default function ProfileBookings() {
   const { user } = useAuth();
   const [bookings, setBookings] = useState<ProfileBooking[]>([]);
@@ -26,8 +31,13 @@ export default function ProfileBookings() {
       .then((data) => {
         if (!ignore) setBookings(data);
       })
-      .catch(() => {
-        if (!ignore) setError("Could not load your bookings. Please try again later.");
+      .catch((err) => {
+        if (!ignore)
+          setError(
+            err instanceof ApiError
+              ? err.message
+              : "Could not load your bookings. Please try again later.",
+          );
       })
       .finally(() => {
         if (!ignore) setIsLoading(false);
@@ -35,17 +45,22 @@ export default function ProfileBookings() {
     return () => {
       ignore = true;
     };
-  }, [user]);
+  }, [user?.name, user?.accessToken]);
 
   const today = startOfDay(new Date());
-  const upcoming = bookings.filter((b) => new Date(b.dateTo) >= today);
-  const past = bookings.filter((b) => new Date(b.dateTo) < today).reverse();
+  const sorted = [...bookings].sort(
+    (a, b) => new Date(a.dateFrom).getTime() - new Date(b.dateFrom).getTime(),
+  );
+  const upcoming = sorted.filter((b) => new Date(b.dateTo) >= today);
+  const past = sorted.filter((b) => new Date(b.dateTo) < today).reverse();
   const shown = tab === "upcoming" ? upcoming : past;
 
   return (
     <section aria-label="Your bookings">
       <div role="tablist" className="flex gap-2">
         <button
+          id="tab-upcoming"
+          aria-controls="bookings-panel"
           type="button"
           role="tab"
           aria-selected={tab === "upcoming"}
@@ -56,6 +71,8 @@ export default function ProfileBookings() {
         </button>
 
         <button
+          id="tab-past"
+          aria-controls="bookings-panel"
           type="button"
           role="tab"
           aria-selected={tab === "past"}
@@ -66,7 +83,7 @@ export default function ProfileBookings() {
         </button>
       </div>
 
-      <div role="tabpanel" className="mt-4">
+      <div role="tabpanel" className="mt-4" id="bookings-panel" aria-labelledby={`tab-${tab}`}>
         {isLoading ? (
           <p className="text-muted">Loading bookings...</p>
         ) : error ? (

@@ -8,6 +8,10 @@ type OwnerVenuePanelProps = {
   venueId: string;
 };
 
+/**
+ * Shown to the owner on their own venue page instead of the booking calendar.
+ *  Lists the next 3 bookings, with links to all bookings and the edit venue page.
+ */
 export default function OwnerVenuePanel({ bookings = [], venueId }: OwnerVenuePanelProps) {
   const today = startOfDay(new Date());
   const upcoming = bookings
@@ -26,7 +30,7 @@ export default function OwnerVenuePanel({ bookings = [], venueId }: OwnerVenuePa
           {upcoming.map((booking) => (
             <li key={booking.id} className="py-3 text-sm">
               <p className="text-navy font-medium">
-                {formatDisplayDate(new Date(booking.dateFrom))} –
+                {formatDisplayDate(new Date(booking.dateFrom))} –{" "}
                 {formatDisplayDate(new Date(booking.dateTo))}
               </p>
             </li>
@@ -39,7 +43,7 @@ export default function OwnerVenuePanel({ bookings = [], venueId }: OwnerVenuePa
       </NextLink>
       <NextLink
         href={`/venues/${venueId}/edit`}
-        className="bg-coastal block w-full rounded-lg py-3 text-center text-white"
+        className="bg-coastal block w-full rounded-lg py-3 text-center font-medium text-white"
       >
         Edit venue
       </NextLink>

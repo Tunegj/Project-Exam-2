@@ -1,16 +1,33 @@
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
 import { formatPrice } from "@/lib/format";
 import { Star } from "lucide-react";
+import NextLink from "next/link";
 
 type MobileBookingBarProps = {
   price: number;
   rating: number;
+  venueId: string;
+  ownerName?: string;
 };
 
 /**
  * Sticky bar at the bottom of the venue page on mobile.
  * Shows the price and rating, and jumps to the booking calendar.
  */
-export default function MobileBookingBar({ price, rating }: MobileBookingBarProps) {
+export default function MobileBookingBar({
+  price,
+  rating,
+  venueId,
+  ownerName,
+}: MobileBookingBarProps) {
+  const { user } = useAuth();
+  const isOwner = !!user && user.name === ownerName;
+
+  const buttonClass =
+    "bg-coastal flex h-12 shrink-0 items-center rounded-lg px-5 font-medium whitespace-nowrap text-white";
+
   return (
     <div className="border-muted/20 sticky bottom-0 z-40 -mx-4 -mb-4 flex items-center justify-between gap-4 border-t bg-white px-4 py-3 md:hidden">
       <div>
@@ -24,12 +41,15 @@ export default function MobileBookingBar({ price, rating }: MobileBookingBarProp
           </p>
         )}
       </div>
-      <a
-        href="#booking"
-        className="bg-coastal flex h-12 shrink-0 items-center rounded-lg px-5 font-medium whitespace-nowrap text-white"
-      >
-        Check availability
-      </a>
+      {isOwner ? (
+        <NextLink href={`/venues/${venueId}/bookings`} className={buttonClass}>
+          View bookings
+        </NextLink>
+      ) : (
+        <a href="#booking" className={buttonClass}>
+          Check availability
+        </a>
+      )}
     </div>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
+import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
+import { ApiError } from "@/lib/api";
 import { formatDisplayDate } from "@/lib/bookingDates";
 import { deleteBooking } from "@/lib/bookings";
 import { formatPrice } from "@/lib/format";
@@ -8,7 +10,6 @@ import type { ProfileBooking } from "@/types/api";
 import { differenceInCalendarDays } from "date-fns";
 import NextLink from "next/link";
 import { useEffect, useRef, useState } from "react";
-import Button from "../ui/Button";
 
 type BookingDetailsModalProps = {
   booking: ProfileBooking;
@@ -34,6 +35,7 @@ export default function BookingDetailsModal({
   const [error, setError] = useState("");
   const { venue, dateFrom, dateTo, guests } = booking;
   const nights = differenceInCalendarDays(new Date(dateTo), new Date(dateFrom));
+  const isPast = new Date(dateTo) < new Date();
 
   useEffect(() => {
     dialogRef.current?.showModal();
@@ -49,8 +51,10 @@ export default function BookingDetailsModal({
     try {
       await deleteBooking(booking.id, user.accessToken);
       onCancelled(booking.id);
-    } catch {
-      setError("Could not cancel the booking. Please try again.");
+    } catch (err) {
+      setError(
+        err instanceof ApiError ? err.message : "Could not cancel the booking. Please try again.",
+      );
       setIsDeleting(false);
     }
   }
@@ -80,24 +84,30 @@ export default function BookingDetailsModal({
       {isConfirming ? (
         <div className="mt-6">
           <p className="text-navy font-medium">Cancel this booking? This can't be undone.</p>
-          <div className="mt-4 flex gap-3">
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <Button variant="danger" isLoading={isDeleting} onClick={handleCancel}>
               Yes, cancel booking
             </Button>
-            <Button variant="secondary" onClick={() => setIsConfirming(false)}>
+            <Button
+              variant="secondary"
+              disabled={isDeleting}
+              onClick={() => setIsConfirming(false)}
+            >
               Keep booking
             </Button>
           </div>
         </div>
       ) : (
-        <div className="mt-6 flex items-center justify-between gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <NextLink href={`/venues/${venue.id}`} className="text-coastal underline">
             View venue
           </NextLink>
-          <div className="flex gap-3">
-            <Button variant="danger" onClick={() => setIsConfirming(true)}>
-              Cancel booking
-            </Button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {!isPast && (
+              <Button variant="danger" onClick={() => setIsConfirming(true)}>
+                Cancel booking
+              </Button>
+            )}
             <Button variant="secondary" onClick={() => dialogRef.current?.close()}>
               Close
             </Button>

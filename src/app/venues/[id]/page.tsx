@@ -111,7 +111,12 @@ export default async function VenuePage({ params, searchParams }: VenuePageProps
           venueId={venue.id}
         />
       </div>
-      <MobileBookingBar price={venue.price} rating={venue.rating} />
+      <MobileBookingBar
+        price={venue.price}
+        rating={venue.rating}
+        venueId={venue.id}
+        ownerName={venue.owner?.name}
+      />
     </div>
   );
 }

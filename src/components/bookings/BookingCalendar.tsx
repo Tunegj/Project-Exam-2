@@ -24,6 +24,10 @@ type BookingCalendarProps = {
   venueId: string;
 };
 
+/**
+ * Calendar, guest picker and booking button for a venue.
+ * Owners see their own panel instead; guests are asked to log in.
+ */
 export default function BookingCalendar({
   bookings,
   price,
@@ -31,23 +35,20 @@ export default function BookingCalendar({
   ownerName,
   venueId,
 }: BookingCalendarProps) {
+  const { user } = useAuth();
+  const router = useRouter();
   const [range, setRange] = useState<DateRange | undefined>();
   const [guests, setGuests] = useState(1);
-  const booked = getBookedRanges(bookings);
-  const today = startOfDay(new Date());
-
-  const nights = range?.from && range?.to ? differenceInCalendarDays(range.to, range.from) : 0;
-  const total = nights * price;
-
-  const { user } = useAuth();
-  const isOwner = !!user && user.name === ownerName;
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const router = useRouter();
   const [successMessage, setSuccessMessage] = useState("");
+
+  const booked = getBookedRanges(bookings);
+  const today = startOfDay(new Date());
+  const nights = range?.from && range?.to ? differenceInCalendarDays(range.to, range.from) : 0;
+  const total = nights * price;
+  const isOwner = !!user && user.name === ownerName;
 
   if (isOwner) {
     return <OwnerVenuePanel bookings={bookings} venueId={venueId} />;
@@ -63,6 +64,7 @@ export default function BookingCalendar({
         ].join("\n")
       : "";
 
+  /** Sends the booking to the API, then shows a success message and resets the form. */
   async function handleConfirm() {
     if (!user || !range?.from || !range?.to) return;
     setIsLoading(true);
@@ -114,15 +116,18 @@ export default function BookingCalendar({
       />
       <ul className="text-muted mt-3 flex flex-wrap gap-4 text-sm">
         <li className="flex items-center gap-2">
-          <span className="bg-coastal size-3 rounded-full" />
+          <span aria-hidden="true" className="bg-coastal size-3 rounded-full" />
           Selected
         </li>
         <li className="flex items-center gap-2">
-          <span className="border-navy size-3 rounded-full border" />
+          <span aria-hidden="true" className="border-navy size-3 rounded-full border" />
           Available
         </li>
         <li className="flex items-center gap-2">
-          <span className="bg-ivory border-muted/30 size-3 shrink-0 rounded-full border" />
+          <span
+            aria-hidden="true"
+            className="bg-ivory border-muted/30 size-3 shrink-0 rounded-full border"
+          />
           Booked
         </li>
       </ul>
@@ -136,7 +141,7 @@ export default function BookingCalendar({
             type="button"
             onClick={() => setGuests((g) => g - 1)}
             disabled={guests <= 1}
-            aria-label="fewer guests"
+            aria-label="Fewer guests"
             className="border-coastal text-coastal rounded-full border p-1 disabled:opacity-30"
           >
             <Minus aria-hidden className="size-5" />
@@ -161,7 +166,10 @@ export default function BookingCalendar({
       )}
 
       {successMessage && (
-        <p role="status" className="bg-sage/10 text-sage mt-6 rounded-lg p-3 text-sm">
+        <p
+          role="status"
+          className="bg-sage/10 text-navy border-sage mt-6 rounded-lg border px-4 py-3 text-sm"
+        >
           {successMessage}
         </p>
       )}

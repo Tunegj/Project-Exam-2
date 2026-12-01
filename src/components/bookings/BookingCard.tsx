@@ -2,10 +2,10 @@
 
 import { useAuth } from "@/context/AuthContext";
 import { formatPrice } from "@/lib/format";
-import { VenueBooking } from "@/types/api";
+import type { VenueBooking } from "@/types/api";
 import BookingCalendar from "./BookingCalendar";
 
-type BookinCardProps = {
+type BookingCardProps = {
   price: number;
   maxGuests: number;
   bookings?: VenueBooking[];
@@ -13,13 +13,17 @@ type BookinCardProps = {
   venueId: string;
 };
 
+/**
+ * Booking card on the venue page: price heading plus the booking calendar.
+ * Owners see "Your venue" instead of the price.
+ */
 export default function BookingCard({
   price,
   bookings,
   maxGuests,
   ownerName,
   venueId,
-}: BookinCardProps) {
+}: BookingCardProps) {
   const { user } = useAuth();
   const isOwner = !!user && user.name === ownerName;
 

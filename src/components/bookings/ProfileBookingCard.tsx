@@ -34,23 +34,15 @@ export default function ProfileBookingCard({
   const content = (
     <>
       <div className="bg-ivory relative size-20 shrink-0 overflow-hidden rounded-lg">
-        {image && (
-          <NextImage
-            src={image.url}
-            alt={image.alt || venue.name}
-            fill
-            unoptimized
-            className="object-cover"
-          />
-        )}
+        {image && <NextImage src={image.url} alt="" fill unoptimized className="object-cover" />}
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="text-navy truncate font-medium">{venue.name}</h3>
+        <p className="text-navy truncate font-medium">{venue.name}</p>
         <p className="text-muted mt-1 flex items-center gap-1.5 text-sm">
           <CalendarDays aria-hidden className="size-4" />
           {formatDisplayDate(new Date(dateFrom))} – {formatDisplayDate(new Date(dateTo))}
         </p>
-        <p className="text-muted mt-1 flex items-center gap-1.5 text-xs">
+        <p className="text-muted mt-1 flex items-center gap-1.5 text-sm">
           <Users aria-hidden className="size-4" />
           {guests} {guests === 1 ? "guest" : "guests"}
           {city && (
@@ -64,7 +56,10 @@ export default function ProfileBookingCard({
         <p className="text-navy mt-1 text-sm font-medium">{formatPrice(total)}</p>
       </div>
       {isPast ? (
-        <BadgeCheck aria-label="Completed stay" className="text-sand size-5 shrink-0" />
+        <>
+          <BadgeCheck className="text-sand size-5 shrink-0" aria-hidden="true" />
+          <span className="sr-only">Completed stay</span>
+        </>
       ) : (
         <ChevronRight aria-hidden className="text-muted size-5 shrink-0" />
       )}

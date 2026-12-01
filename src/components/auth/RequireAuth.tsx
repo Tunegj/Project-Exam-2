@@ -26,7 +26,11 @@ export default function RequireAuth({ children, managerOnly = false }: RequireAu
   }, [isReady, user, managerOnly, router]);
 
   if (!isReady || !isAllowed) {
-    return <p className="text-muted py-12 text-center">Loading...</p>;
+    return (
+      <p role="status" className="text-muted py-12 text-center">
+        Loading...
+      </p>
+    );
   }
 
   return <>{children}</>;

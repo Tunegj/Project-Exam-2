@@ -1,6 +1,7 @@
 import { formatDisplayDate } from "@/lib/bookingDates";
 import { formatPrice } from "@/lib/format";
 import type { VenueBooking } from "@/types/api";
+import { differenceInCalendarDays } from "date-fns";
 import { CalendarDays, Users } from "lucide-react";
 
 type VenueBookingCardProps = {
@@ -8,12 +9,11 @@ type VenueBookingCardProps = {
   price: number;
 };
 
-const DAY_MS = 1000 * 60 * 60 * 24;
-
+/** One booking on the owner's venue bookings page: guest, dates and total price. */
 export default function VenueBookingCard({ booking, price }: VenueBookingCardProps) {
   const from = new Date(booking.dateFrom);
   const to = new Date(booking.dateTo);
-  const nights = Math.round((to.getTime() - from.getTime()) / DAY_MS);
+  const nights = differenceInCalendarDays(to, from);
   const guestLabel = booking.guests === 1 ? "guest" : "guests";
 
   return (
