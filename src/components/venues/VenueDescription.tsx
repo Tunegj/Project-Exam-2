@@ -4,7 +4,15 @@ import { useState } from "react";
 
 const LONG_TEXT = 300;
 
-export default function VenueDescription({ text }: { text: string }) {
+type VenueDescriptionProps = {
+  text: string;
+};
+
+/**
+ * "About this place" section on the venue page.
+ * Long descriptions are cut to 4 lines with a Read more / Show less button.
+ */
+export default function VenueDescription({ text }: VenueDescriptionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const isLong = text.length > LONG_TEXT;
 
@@ -13,7 +21,7 @@ export default function VenueDescription({ text }: { text: string }) {
       <h2 className="mb-3 text-2xl">About this place</h2>
       <p
         id="venue-description"
-        className={`text-muted max-w-prose whitespace-pre-line ${isLong && !isOpen ? "line-clamp-4" : ""}`}
+        className={`text-navy max-w-prose whitespace-pre-line ${isLong && !isOpen ? "line-clamp-4" : ""}`}
       >
         {text}
       </p>

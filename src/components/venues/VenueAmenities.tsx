@@ -8,7 +8,15 @@ const AMENITIES = [
   { key: "pets", label: "Pets allowed" },
 ] as const;
 
-export default function VenueAmenities({ meta }: { meta: Venue["meta"] }) {
+type VenueAmenitiesProps = {
+  meta: Venue["meta"];
+};
+
+/**
+ * Amenities list on the venue page.
+ * Included ones get a tick; excluded ones are crossed out.
+ */
+export default function VenueAmenities({ meta }: VenueAmenitiesProps) {
   return (
     <section className="mb-8">
       <h2 className="mb-3 text-2xl">Amenities</h2>

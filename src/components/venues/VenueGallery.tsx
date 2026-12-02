@@ -9,16 +9,19 @@ const FALLBACK_IMAGE = "/venue-placeholder.svg";
 const MAX_DESKTOP_THUMBS = 8;
 const DESKTOP_COLS = ["", "md:grid-cols-1", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-4"];
 
-/** One gallery image that shows the placeholder if it fails to load. */
-function GalleryImage({
-  url,
-  alt,
-  priority = false,
-}: {
+type GalleryImageProps = {
   url: string;
   alt: string;
   priority?: boolean;
-}) {
+};
+
+type VenueGalleryProps = {
+  media: Venue["media"];
+  name: string;
+};
+
+/** One gallery image that shows the placeholder if it fails to load. */
+function GalleryImage({ url, alt, priority = false }: GalleryImageProps) {
   const [hasError, setHasError] = useState(false);
   return (
     <NextImage
@@ -38,7 +41,7 @@ function GalleryImage({
  * Mobile: thumbnails in rows of 4 under the image. Desktop: thumbnails in a grid to the right,
  * up to 8, getting smaller the more images there are.
  */
-export default function VenueGallery({ media, name }: { media: Venue["media"]; name: string }) {
+export default function VenueGallery({ media, name }: VenueGalleryProps) {
   const [selected, setSelected] = useState(0);
   const count = media.length;
   const current = media[selected];
@@ -47,6 +50,7 @@ export default function VenueGallery({ media, name }: { media: Venue["media"]; n
   const cols = desktopThumbs <= 2 ? 1 : desktopThumbs <= 4 ? 2 : desktopThumbs <= 6 ? 3 : 4;
   const hiddenCount = count - MAX_DESKTOP_THUMBS;
 
+  /** Moves to the previous (-1) or next (1) image, wrapping around at the ends. */
   function show(step: number) {
     setSelected((index) => (index + step + count) % count);
   }
@@ -74,6 +78,10 @@ export default function VenueGallery({ media, name }: { media: Venue["media"]; n
             >
               <ChevronRight aria-hidden className="size-5" />
             </button>
+
+            <p aria-live="polite" className="sr-only">
+              Image {selected + 1} of {count}
+            </p>
           </>
         )}
       </div>

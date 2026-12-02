@@ -8,6 +8,9 @@ type VenueSectionProps = {
   venues: Venue[];
 };
 
+/**
+ * A titled row of venue cards on the home page, with a "See all venues" link.
+ */
 export default function VenueSection({ title, venues }: VenueSectionProps) {
   return (
     <section className="mb-16">
@@ -32,17 +35,23 @@ export default function VenueSection({ title, venues }: VenueSectionProps) {
   );
 }
 
-export function VenueSectionSkeleton({ title }: { title: string }) {
+type VenueSectionSkeletonProps = {
+  title: string;
+};
+
+/** Placeholder for VenueSection while its venues load. */
+export function VenueSectionSkeleton({ title }: VenueSectionSkeletonProps) {
   return (
     <section className="mb-16">
       <h2 className="mb-6 text-3xl">{title}</h2>
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }, (_, i) => (
-          <li key={i}>
-            <VenueCardSkeleton />
-          </li>
-        ))}
-      </ul>
+      <div role="status">
+        <span className="sr-only">Loading venues...</span>
+        <div aria-hidden className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }, (_, i) => (
+            <VenueCardSkeleton key={i} />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

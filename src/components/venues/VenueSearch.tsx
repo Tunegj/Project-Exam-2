@@ -3,27 +3,33 @@
 import { useDebounce } from "@/hooks/useDebounce";
 import { Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useId, useState, type SubmitEvent } from "react";
 
-export default function VenueSearch({
-  initialQuery = "",
-  live = false,
-}: {
+type VenueSearchProps = {
   initialQuery?: string;
   live?: boolean;
-}) {
+};
+
+/**
+ * Search input for venues.
+ * @param props.initialQuery - text to start with, from the URL.
+ * @param props.live - update the results while typing (debounced) instead of only on Enter.
+ */
+export default function VenueSearch({ initialQuery = "", live = false }: VenueSearchProps) {
   const router = useRouter();
-  const pathName = usePathname();
+  const pathname = usePathname();
   const [text, setText] = useState(initialQuery);
   const debouncedText = useDebounce(text.trim(), 400);
+  const inputId = useId();
 
   useEffect(() => {
     if (!live || debouncedText === initialQuery) return;
 
-    const url = debouncedText ? `${pathName}?q=${encodeURIComponent(debouncedText)}` : pathName;
+    const url = debouncedText ? `${pathname}?q=${encodeURIComponent(debouncedText)}` : pathname;
     router.replace(url, { scroll: false });
-  }, [debouncedText, initialQuery, pathName, router, live]);
+  }, [debouncedText, initialQuery, pathname, router, live]);
 
+  /** Goes to /venues with the search text when the form is submitted. */
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = text.trim();
@@ -32,16 +38,16 @@ export default function VenueSearch({
 
   return (
     <form role="search" onSubmit={handleSubmit} className="relative mb-8 w-full max-w-md">
-      <label htmlFor="header-search" className="sr-only">
+      <label htmlFor={inputId} className="sr-only">
         Search venues
       </label>
       <Search aria-hidden className="text-muted absolute top-1/2 left-3 size-5 -translate-y-1/2" />
       <input
-        id="header-search"
+        id={inputId}
         name="q"
         type="search"
         placeholder="Search for venues..."
-        className="text-navy focus:ring-coastal border-muted h-10 w-full rounded-lg border bg-white pr-4 pl-10 outline-none focus:ring-2"
+        className="text-navy focus:ring-coastal border-muted h-12 w-full rounded-lg border bg-white pr-4 pl-10 outline-none focus:ring-2"
         value={text}
         onChange={(event) => setText(event.target.value)}
       />

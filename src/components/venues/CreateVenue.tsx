@@ -1,10 +1,10 @@
 "use client";
 
+import VenueForm from "@/components/venues/VenueForm";
 import { useAuth } from "@/context/AuthContext";
 import { createVenue } from "@/lib/venues";
 import type { VenueInput } from "@/types/api";
 import { useRouter } from "next/navigation";
-import VenueForm from "./VenueForm";
 
 /**
  * Client wrapper for the create venue page.

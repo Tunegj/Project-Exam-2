@@ -14,7 +14,7 @@ type MobileBookingBarProps = {
 
 /**
  * Sticky bar at the bottom of the venue page on mobile.
- * Shows the price and rating, and jumps to the booking calendar.
+ * Shows the price and rating. Guests jump to the booking calendar; the owner goes to the venue's bookings.
  */
 export default function MobileBookingBar({
   price,
@@ -37,6 +37,7 @@ export default function MobileBookingBar({
         {rating > 0 && (
           <p className="text-muted flex items-center gap-1 text-sm">
             <Star aria-hidden="true" className="fill-sand text-sand size-4" />
+            <span className="sr-only">Rating: </span>
             {rating.toFixed(1)}
           </p>
         )}

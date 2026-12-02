@@ -1,21 +1,22 @@
 "use client";
 
+import DeleteVenueButton from "@/components/venues/DeleteVenueButton";
+import VenueForm from "@/components/venues/VenueForm";
 import { useAuth } from "@/context/AuthContext";
+import { ApiError } from "@/lib/api";
 import { getVenue, toVenueInput, updateVenue } from "@/lib/venues";
 import type { VenueDetails, VenueInput } from "@/types/api";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import DeleteVenueButton from "./DeleteVenueButton";
-import VenueForm from "./VenueForm";
 
 type EditVenueProps = {
   id: string;
 };
 
 /**
- * Client wrapper for the edit venue page
- *  Loads the venue, checks that the user owns it, then shows the form
- * @param props - the id of the venue to edit
+ * Client wrapper for the edit venue page.
+ * Loads the venue, checks that the user owns it, then shows the form.
+ * @param props.id - the id of the venue to edit
  */
 export default function EditVenue({ id }: EditVenueProps) {
   const { user, isReady } = useAuth();
@@ -26,8 +27,12 @@ export default function EditVenue({ id }: EditVenueProps) {
   useEffect(() => {
     let ignore = false;
     getVenue(id)
-      .then((data) => !ignore && setVenue(data))
-      .catch(() => !ignore && setError("Could not load this venue."));
+      .then((data) => {
+        if (!ignore) setVenue(data);
+      })
+      .catch((err) => {
+        if (!ignore) setError(err instanceof ApiError ? err.message : "Could not load this venue.");
+      });
     return () => {
       ignore = true;
     };
@@ -47,6 +52,7 @@ export default function EditVenue({ id }: EditVenueProps) {
 
   const token = user.accessToken;
 
+  /** Saves the changes, then goes back to the venue page. */
   async function handleUpdate(data: VenueInput) {
     await updateVenue(id, data, token);
     router.push(`/venues/${id}`);

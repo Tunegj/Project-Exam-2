@@ -1,23 +1,34 @@
 "use client";
-
+import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
 import { deleteVenue } from "@/lib/venues";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import Button from "../ui/Button";
+import { useEffect, useRef, useState } from "react";
 
 type DeleteVenueButtonProps = {
   venueId: string;
   venueName: string;
 };
 
+/**
+ * Delete button for a venue, with an "Are you sure?" confirmation step.
+ * Sends the owner to their profile after deletion.
+ */
 export default function DeleteVenueButton({ venueId, venueName }: DeleteVenueButtonProps) {
   const { user } = useAuth();
   const router = useRouter();
   const [isConfirming, setIsConfirming] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
+
+  const confirmRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isConfirming) {
+      confirmRef.current?.focus();
+    }
+  }, [isConfirming]);
 
   async function handleDelete() {
     if (!user) return;
@@ -43,7 +54,11 @@ export default function DeleteVenueButton({ venueId, venueName }: DeleteVenueBut
   }
 
   return (
-    <div className="border-error/30 rounded-xl border bg-white p-5">
+    <div
+      ref={confirmRef}
+      tabIndex={-1}
+      className="border-error/30 rounded-xl border bg-white p-5 outline-none"
+    >
       <p className="font-semibold">Delete {venueName}?</p>
       <p className="text-muted mt-1 text-sm">This removes the venue and can't be undone.</p>
       {error && (
@@ -51,7 +66,7 @@ export default function DeleteVenueButton({ venueId, venueName }: DeleteVenueBut
           {error}
         </p>
       )}
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row">
         <Button variant="danger" isLoading={isDeleting} onClick={handleDelete}>
           Yes, delete
         </Button>

@@ -1,13 +1,13 @@
 "use client";
 
+import Button from "@/components/ui/Button";
+import FormField from "@/components/ui/FormField";
 import { ApiError } from "@/lib/api";
 import { validateVenue, type VenueErrors } from "@/lib/validateVenue";
 import type { VenueInput } from "@/types/api";
 import { Plus, Trash2 } from "lucide-react";
 import NextImage from "next/image";
-import { useState } from "react";
-import Button from "../ui/Button";
-import FormField from "../ui/FormField";
+import { useState, type SubmitEvent } from "react";
 
 type VenueFormProps = {
   initialValues?: VenueInput;
@@ -34,7 +34,9 @@ const amenities = [
 
 /**
  * Shared form for creating and editing a venue
- * @param props - starting values, button text and submit handler
+ * @param props.initialValues - starting values for the venue form (empty when creating)
+ * @param props.submitLabel - text for the submit button
+ * @param props.onSubmit - called with the valid venue data
  */
 export default function VenueForm({
   initialValues = emptyVenue,
@@ -45,6 +47,9 @@ export default function VenueForm({
   const [errors, setErrors] = useState<VenueErrors>({});
   const [apiError, setApiError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [imageKeys, setImageKeys] = useState(() =>
+    (initialValues.media ?? []).map(() => crypto.randomUUID()),
+  );
 
   /**
    * Updates one top-level field and clears its error.
@@ -68,15 +73,15 @@ export default function VenueForm({
   const media = venue.media ?? [];
 
   /**
-   * Adds an empty image row
-   */
+   * Adds an empty image row. */
   function addImage() {
+    setImageKeys((keys) => [...keys, crypto.randomUUID()]);
     updateField("media", [...media, { url: "", alt: "" }]);
   }
 
   /**
-   * Changes the url or alt text of one image
-   * @param index  - which image in the list
+   * Changes the url or alt text of one image.
+   * @param index - which image in the list
    * @param field - "url" or "alt"
    * @param value - the new text
    */
@@ -92,6 +97,7 @@ export default function VenueForm({
    * @param index - which image to remove
    */
   function removeImage(index: number) {
+    setImageKeys((keys) => keys.filter((_, i) => i !== index));
     updateField(
       "media",
       media.filter((_, i) => i !== index),
@@ -117,7 +123,8 @@ export default function VenueForm({
     }));
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  /** Validates the form, focuses on the first error, then calls onSubmit. */
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setApiError("");
 
@@ -235,16 +242,13 @@ export default function VenueForm({
         </p>
 
         {media.map((image, index) => (
-          <div key={index} className="flex flex-col gap-4 rounded-xl bg-white p-4 sm:flex-row">
+          <div
+            key={imageKeys[index]}
+            className="flex flex-col gap-4 rounded-xl bg-white p-4 sm:flex-row"
+          >
             <div className="bg-coastal/10 relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-lg sm:w-40">
               {image.url.startsWith("http") && (
-                <NextImage
-                  src={image.url}
-                  alt={image.alt}
-                  fill
-                  unoptimized
-                  className="object-cover"
-                />
+                <NextImage src={image.url} alt="" fill unoptimized className="object-cover" />
               )}
             </div>
             <div className="flex flex-1 flex-col gap-3">
@@ -269,7 +273,11 @@ export default function VenueForm({
           </div>
         ))}
 
-        {errors.media && <p className="text-error text-sm">{errors.media}</p>}
+        {errors.media && (
+          <p role="alert" className="text-error text-sm">
+            {errors.media}
+          </p>
+        )}
 
         <Button variant="secondary" onClick={addImage} className="self-start">
           <Plus size={16} aria-hidden="true" /> Add image

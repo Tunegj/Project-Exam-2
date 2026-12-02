@@ -1,3 +1,7 @@
+/**
+ * Grey placeholder shaped like a VenueCard, shown while venues load.
+ * Hidden from the screen readers; the list should announce loading itself.
+ */
 export default function VenueCardSkeleton() {
   return (
     <div aria-hidden className="animate-pulse overflow-hidden rounded-xl bg-white shadow-sm">

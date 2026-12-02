@@ -1,19 +1,24 @@
 "use client";
 
+import { formatPrice } from "@/lib/format";
 import type { Venue } from "@/types/api";
 import { Star, Users } from "lucide-react";
-import Image from "next/image";
+import NextImage from "next/image";
 import NextLink from "next/link";
 import { useState } from "react";
 
 const FALLBACK_IMAGE = "/venue-placeholder.svg";
 
-function formatPrice(price: number): string {
-  return `NOK ${new Intl.NumberFormat("nb-NO").format(price)}`;
-}
+type VenueCardProps = {
+  venue: Venue;
+};
 
-export default function VenueCard({ venue }: { venue: Venue }) {
-  const image = venue.media[0];
+/**
+ * One venue in the venue list: image, name, city, rating, guests and price.
+ * The whole card links to the venue page.
+ */
+export default function VenueCard({ venue }: VenueCardProps) {
+  const image = venue.media?.[0];
   const [hasError, setHasError] = useState(false);
   const imageUrl = !image?.url || hasError ? FALLBACK_IMAGE : image.url;
   const city = venue.location?.city || "Location unknown";
@@ -24,9 +29,9 @@ export default function VenueCard({ venue }: { venue: Venue }) {
       className="group focus-visible:outline-coastal block h-full overflow-hidden rounded-xl bg-white shadow-sm focus-visible:outline-2"
     >
       <div className="bg-navy/10 relative aspect-4/3">
-        <Image
+        <NextImage
           src={imageUrl}
-          alt={image?.alt || venue.name}
+          alt=""
           fill
           unoptimized
           onError={() => setHasError(true)}
@@ -45,7 +50,15 @@ export default function VenueCard({ venue }: { venue: Venue }) {
               aria-hidden
               className={`text-sand size-4 ${venue.rating > 0 ? "fill-sand" : ""}`}
             />
-            {venue.rating > 0 ? venue.rating.toFixed(1) : "No rating yet"}
+
+            {venue.rating > 0 ? (
+              <>
+                <span className="sr-only">Rating: </span>
+                {venue.rating.toFixed(1)}
+              </>
+            ) : (
+              "No rating yet"
+            )}
           </span>
           <span className="flex items-center gap-1 whitespace-nowrap">
             <Users aria-hidden className="size-4" />
