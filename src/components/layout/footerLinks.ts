@@ -29,21 +29,14 @@ export function getFooterGroups(user: { venueManager?: boolean } | null): Footer
     explore,
     {
       title: "Account",
-      links: [
-        { label: "My profile", href: "/profile" },
-        { label: "My bookings", href: "/profile" },
-        { label: "Edit profile", href: "/profile" },
-      ],
+      links: [{ label: "My profile", href: "/profile" }],
     },
   ];
 
   if (user.venueManager) {
     groups.push({
       title: "Manage",
-      links: [
-        { label: "My venues", href: "/profile" },
-        { label: "Create venue", href: "/venues/create" },
-      ],
+      links: [{ label: "Create venue", href: "/venues/create" }],
     });
   }
 

@@ -1,10 +1,10 @@
 "use client";
 
+import Button from "@/components/ui/Button";
 import type { LoginResponse } from "@/types/auth";
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import Button from "../ui/Button";
+import NextLink from "next/link";
+import { useRef } from "react";
 
 type MobileMenuProps = {
   user: LoginResponse | null;
@@ -13,22 +13,19 @@ type MobileMenuProps = {
 
 const menuLink = "block py-3 text-white hover:text-sand";
 
+/**
+ * Full-screen navigation menu for small screens.
+ * Uses the native dialog element (focus trap, Esc to close).
+ */
 export default function MobileMenu({ user, onLogout }: MobileMenuProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setIsOpen(false);
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  function open() {
+    dialogRef.current?.showModal();
+  }
 
   function close() {
-    setIsOpen(false);
+    dialogRef.current?.close();
   }
 
   function handleLogout() {
@@ -40,91 +37,76 @@ export default function MobileMenu({ user, onLogout }: MobileMenuProps) {
     <div className="md:hidden">
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={open}
         aria-label="Open menu"
-        aria-expanded={isOpen}
-        aria-controls="mobile-menu"
+        aria-haspopup="dialog"
         className="p-2 text-white"
       >
         <Menu aria-hidden className="size-6" />
       </button>
 
-      {isOpen && (
-        <div id="mobile-menu" className="bg-navy fixed inset-0 z-50 flex flex-col px-4 py-3">
-          <div className="flex items-center justify-between">
-            <Link href="/" onClick={close} className="font-serif text-[28px] text-white">
-              Holidaze
-            </Link>
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Close menu"
-              className="p-2 text-white"
-            >
-              <X aria-hidden className="size-6" />
-            </button>
-          </div>
-
-          <ul className="mt-6">
-            <li>
-              <Link href="/venues" onClick={close} className={menuLink}>
-                Venues
-              </Link>
-            </li>
-
-            {user ? (
-              <>
-                <li>
-                  <Link href="/profile" onClick={close} className={menuLink}>
-                    My profile
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/profile" onClick={close} className={menuLink}>
-                    My bookings
-                  </Link>
-                </li>
-                {user.venueManager && (
-                  <>
-                    <li>
-                      <Link href="/profile" onClick={close} className={menuLink}>
-                        My venues
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/venues/create" onClick={close} className={menuLink}>
-                        Create venue
-                      </Link>
-                    </li>
-                  </>
-                )}
-                <li className="mt-4">
-                  <Button variant="outline-light" onClick={handleLogout}>
-                    Log out
-                  </Button>
-                </li>
-              </>
-            ) : (
-              <>
-                <li>
-                  <Link href="/login" onClick={close} className={menuLink}>
-                    Log in
-                  </Link>
-                </li>
-                <li className="mt-4">
-                  <Link
-                    href="/register"
-                    onClick={close}
-                    className="bg-sand text-navy hover:bg-sand/90 inline-flex h-12 items-center rounded-lg px-6 font-medium"
-                  >
-                    Register
-                  </Link>
-                </li>
-              </>
-            )}
-          </ul>
+      <dialog
+        ref={dialogRef}
+        aria-label="Menu"
+        className="bg-navy m-0 size-full max-h-none max-w-none px-4 py-3"
+      >
+        <div className="flex items-center justify-between">
+          <NextLink href="/" onClick={close} className="font-serif text-[28px] text-white">
+            Holidaze
+          </NextLink>
+          <button type="button" onClick={close} aria-label="Close menu" className="p-2 text-white">
+            <X aria-hidden className="size-6" />
+          </button>
         </div>
-      )}
+
+        <ul className="mt-6">
+          <li>
+            <NextLink href="/venues" onClick={close} className={menuLink}>
+              Venues
+            </NextLink>
+          </li>
+
+          {user ? (
+            <>
+              <li>
+                <NextLink href="/profile" onClick={close} className={menuLink}>
+                  My profile
+                </NextLink>
+              </li>
+
+              {user.venueManager && (
+                <li>
+                  <NextLink href="/venues/create" onClick={close} className={menuLink}>
+                    Create venue
+                  </NextLink>
+                </li>
+              )}
+              <li className="mt-4">
+                <Button variant="outline-light" onClick={handleLogout}>
+                  Log out
+                </Button>
+              </li>
+            </>
+          ) : (
+            <>
+              <li>
+                <NextLink href="/login" onClick={close} className={menuLink}>
+                  Log in
+                </NextLink>
+              </li>
+              <li className="mt-4">
+                <NextLink
+                  href="/register"
+                  onClick={close}
+                  className="bg-sand text-navy hover:bg-sand/90 inline-flex h-12 items-center rounded-lg px-6 font-medium"
+                >
+                  Register
+                </NextLink>
+              </li>
+            </>
+          )}
+        </ul>
+      </dialog>
     </div>
   );
 }
