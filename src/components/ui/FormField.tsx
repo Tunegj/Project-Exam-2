@@ -1,12 +1,19 @@
 import type { InputHTMLAttributes } from "react";
 
-interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {
+type FormFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
   name: string;
   error?: string;
   helperText?: string;
-}
+};
 
+/**
+ * Labelled text input with an optional helper text or error message.
+ * The message is linked to the input so screen readers can announce it.
+ * @param props.label - Label text for the input.
+ * @param props.error - Error message; replaces the helper text and marks the field invalid.
+ * @param props.helperText -  hint shown under the input when there is no error.
+ */
 export default function FormField({
   label,
   name,
@@ -18,7 +25,7 @@ export default function FormField({
 }: FormFieldProps) {
   const inputId = id ?? name;
   const messageId = `${inputId}-message`;
-  const message = error ?? helperText;
+  const message = error || helperText;
 
   return (
     <div className="flex flex-col gap-2">

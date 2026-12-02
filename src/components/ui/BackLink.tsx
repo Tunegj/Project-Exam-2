@@ -8,6 +8,11 @@ type BackLinkProps = {
   label?: string;
 };
 
+/**
+ * Back button. Goes to the previous page or to fallbackHref if there's no history.
+ * @param props.fallbackHref - URL to navigate to if there's no history.
+ * @param props.label - Text for the back button (default: "Back").
+ */
 export default function BackLink({ fallbackHref, label = "Back" }: BackLinkProps) {
   const router = useRouter();
 

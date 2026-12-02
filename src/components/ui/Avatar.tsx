@@ -1,8 +1,8 @@
 "use client";
 
 import type { Media } from "@/types/api";
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import NextImage from "next/image";
+import { useState } from "react";
 
 type AvatarProps = {
   name: string;
@@ -10,18 +10,20 @@ type AvatarProps = {
   className?: string;
 };
 
+/** Gets two initials from a name, e.g. "John_Doe" -> "JD". */
 function getInitials(name: string): string {
   const parts = name.split("_").filter(Boolean);
   const initials = parts.length > 1 ? parts[0][0] + parts[1][0] : name.slice(0, 2);
   return initials.toUpperCase();
 }
 
+/**
+ * Round profile picture. Shows initials if there's no image or it fails to load.
+ * @param props.className - size and text classes (default: "size-10 text-sm")
+ */
 export default function Avatar({ name, avatar, className = "size-10 text-sm" }: AvatarProps) {
-  const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    setHasError(false);
-  }, [avatar?.url]);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const hasError = !!avatar?.url && failedUrl === avatar.url;
 
   if (!avatar?.url || hasError) {
     return (
@@ -36,13 +38,13 @@ export default function Avatar({ name, avatar, className = "size-10 text-sm" }: 
   }
 
   return (
-    <Image
+    <NextImage
       src={avatar.url}
       alt={avatar.alt || `${name}'s avatar`}
       width={96}
       height={96}
       unoptimized
-      onError={() => setHasError(true)}
+      onError={() => setFailedUrl(avatar.url)}
       className={`shrink-0 rounded-full object-cover ${className}`}
     />
   );
