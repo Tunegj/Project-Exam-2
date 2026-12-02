@@ -3,7 +3,8 @@ import type { LoginResponse } from "@/types/auth";
 const USER_KEY = "holidaze-user";
 
 /**
- * saves the logged in user, including the token, in localStorage
+ * Saves the logged in user, including the token, in localStorage.
+ * @param user - the user from the login response
  */
 export function saveUser(user: LoginResponse): void {
   localStorage.setItem(USER_KEY, JSON.stringify(user));
@@ -26,7 +27,7 @@ export function getUser(): LoginResponse | null {
 }
 
 /**
- * removes the user from localStorage (used when logging out)
+ * Removes the user from localStorage (used when logging out).
  */
 export function clearUser(): void {
   localStorage.removeItem(USER_KEY);

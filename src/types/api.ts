@@ -17,16 +17,13 @@ export type UpdateProfileData = {
   bio?: string;
 };
 
+/** The `{data, meta }` wrapper every Noroff API response comes in. */
 export type ApiResponse<T> = {
   data: T;
   meta: Record<string, unknown>;
 };
 
-export type UpdateAvatarData = {
-  avatar: Media;
-};
-
-export type Location = {
+export type VenueLocation = {
   address: string | null;
   city: string | null;
   zip: string | null;
@@ -54,7 +51,7 @@ export type Venue = {
   created: string;
   updated: string;
   meta: VenueMeta;
-  location: Location;
+  location: VenueLocation;
   bookings?: VenueBooking[];
 };
 
@@ -80,9 +77,9 @@ export type VenueBooking = {
   };
 };
 
+/** A venue fetched with `_owner=true` (and usually `_bookings=true`) */
 export type VenueDetails = Venue & {
   owner?: Profile;
-  bookings?: VenueBooking[];
 };
 
 export type CreateBookingData = {
@@ -92,15 +89,16 @@ export type CreateBookingData = {
   venueId: string;
 };
 
+/** A booking fetched from a profile with `_venue=true`. */
 export type ProfileBooking = VenueBooking & { venue: Venue };
 
+/** What VenueForm sends when creating or updating a venue. */
 export type VenueInput = {
   name: string;
   description: string;
   price: number;
   maxGuests: number;
-  rating?: number;
-  media?: { url: string; alt: string }[];
-  meta?: { wifi: boolean; parking: boolean; breakfast: boolean; pets: boolean };
+  media?: Media[];
+  meta?: VenueMeta;
   location?: { address?: string; city?: string; zip?: string; country?: string };
 };

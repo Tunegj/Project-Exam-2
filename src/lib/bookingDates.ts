@@ -1,12 +1,11 @@
-import type { VenueBooking as Booking } from "@/types/api";
-import { format, parseISO, startOfDay } from "date-fns";
+import type { VenueBooking } from "@/types/api";
+import { format, parseISO, startOfDay, subDays } from "date-fns";
 
 /** Turns bookings into date ranges the calendar can disable */
-
-export function getBookedRanges(bookings: Booking[] = []) {
+export function getBookedRanges(bookings: VenueBooking[] = []): { from: Date; to: Date }[] {
   return bookings.map((b) => ({
     from: startOfDay(parseISO(b.dateFrom)),
-    to: startOfDay(parseISO(b.dateTo)),
+    to: subDays(startOfDay(parseISO(b.dateTo)), 1),
   }));
 }
 

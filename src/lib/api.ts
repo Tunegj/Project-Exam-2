@@ -14,6 +14,7 @@ export class ApiError extends Error {
     public status: number,
   ) {
     super(message);
+    this.name = "ApiError";
   }
 }
 
@@ -22,11 +23,11 @@ type Options = RequestInit & { token?: string };
 /**
  * Fetch wrapper for the Noroff API. Adds the API key, and the auth token if given.
  *
- * @template T - The expected response type
- * @param endpoint - API path, e.g. "/holidaze/venues"
- * @param options - Fetch options, plus an optional `token`
- * @returns The parsed JSON response
- * @throws {ApiError} If the response is not ok
+ * @template T - The expected response type.
+ * @param endpoint - API path, e.g. "/holidaze/venues".
+ * @param options - Fetch options, plus an optional `token`.
+ * @returns The parsed JSON response.
+ * @throws {ApiError} If the response is not ok.
  */
 export async function apiFetch<T>(
   endpoint: string,
@@ -56,7 +57,7 @@ export async function apiFetch<T>(
 
   if (!response.ok) {
     const json = await response.json().catch(() => null);
-    const message = json?.errors?.[0]?.message ?? "Something went wrong";
+    const message = json?.errors?.[0]?.message ?? "Something went wrong. Please try again.";
     throw new ApiError(message, response.status);
   }
 

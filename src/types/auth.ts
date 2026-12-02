@@ -1,4 +1,4 @@
-import type { Profile } from "./api";
+import type { Profile } from "@/types/api";
 
 export type RegisterData = {
   name: string;
@@ -12,6 +12,7 @@ export type LoginData = {
   password: string;
 };
 
+/** What the login endpoint returns: the profile plus the access token */
 export type LoginResponse = Profile & {
   accessToken: string;
 };

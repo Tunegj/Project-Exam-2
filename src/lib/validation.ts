@@ -1,7 +1,9 @@
 import type { RegisterData } from "@/types/auth";
 
+/** The register form: the API fields plus the "confirm password" field */
 export type RegisterFormValues = RegisterData & { confirmPassword: string };
 
+/** One error message per field name. Missing fields have no error. */
 export type FormErrors<T> = Partial<Record<keyof T, string>>;
 
 const NAME_PATTERN = /^[A-Za-z0-9_]+$/;

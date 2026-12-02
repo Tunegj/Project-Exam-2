@@ -1,6 +1,6 @@
+import { apiFetch } from "@/lib/api";
 import type { ApiResponse, Profile } from "@/types/api";
 import type { LoginData, LoginResponse, RegisterData } from "@/types/auth";
-import { apiFetch } from "./api";
 
 /**
  * Registers a new Holidaze user.
@@ -23,8 +23,8 @@ export async function registerUser(data: RegisterData): Promise<Profile> {
  * `_holidaze=true` makes the API include venueManager in the answer
  *
  * @param data - email and password.
- * @returns - THe profile with an accessToken
- * @throws {ApiError}  if the email or password is wrong.
+ * @returns THe profile with an accessToken
+ * @throws {ApiError} if the email or password is wrong.
  */
 export async function loginUser(data: LoginData): Promise<LoginResponse> {
   const response = await apiFetch<ApiResponse<LoginResponse>>("/auth/login?_holidaze=true", {

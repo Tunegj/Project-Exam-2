@@ -12,16 +12,20 @@ type AuthContextValue = {
   updateUser: (changes: Partial<LoginResponse>) => void;
 };
 
+type AuthProviderProps = {
+  children: ReactNode;
+};
+
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 /**
  * Shares the logged in user with the whole app.
  */
-
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<LoginResponse | null>(null);
   const [isReady, setIsReady] = useState(false);
 
+  // Read localStorage after mount, because it doesn't exist on the server.
   useEffect(() => {
     setUser(getUser());
     setIsReady(true);
@@ -38,10 +42,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   function updateUser(changes: Partial<LoginResponse>) {
-    if (!user) return;
-    const updatedUser = { ...user, ...changes };
-    saveUser(updatedUser);
-    setUser(updatedUser);
+    setUser((prev) => {
+      if (!prev) return prev;
+      const updatedUser = { ...prev, ...changes };
+      saveUser(updatedUser);
+      return updatedUser;
+    });
   }
 
   return (
@@ -52,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 /**
- * Gices any component the logged in user plus login/logout
+ * Gives any component the logged in user plus login, logout and updateUser.
  * @throws If used outside AuthProvider
  */
 export function useAuth(): AuthContextValue {
