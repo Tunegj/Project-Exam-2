@@ -1,9 +1,9 @@
 "use client";
 
+import ProfileBookings from "@/components/bookings/ProfileBookings";
+import ManagerVenues from "@/components/profile/ManagerVenues";
 import NextLink from "next/link";
 import { useState } from "react";
-import ProfileBookings from "../bookings/ProfileBookings";
-import ManagerVenues from "./ManagerVenues";
 
 const tabs = [
   { id: "venues", label: "My venues" },
@@ -29,7 +29,7 @@ export default function ManagerTabs() {
               role="tab"
               id={`tab-${tab.id}`}
               aria-selected={activeTab === tab.id}
-              aria-controls={`panel-${tab.id}`}
+              aria-controls="profile-panel"
               onClick={() => setActiveTab(tab.id)}
               className={`-mb-px border-b-2 px-4 py-2 text-sm ${
                 activeTab === tab.id
@@ -43,12 +43,12 @@ export default function ManagerTabs() {
         </div>
         <NextLink
           href="/venues/create"
-          className="bg-coastal rounded-lg px-4 py-3 text-sm text-white"
+          className="bg-coastal rounded-lg px-4 py-3 text-sm font-medium text-white"
         >
           Create venue
         </NextLink>
       </div>
-      <div role="tabpanel" id={`panel-${activeTab}`} aria-labelledby={`tab-${activeTab}`}>
+      <div role="tabpanel" id="profile-panel" aria-labelledby={`tab-${activeTab}`}>
         {activeTab === "venues" ? <ManagerVenues /> : <ProfileBookings />}
       </div>
     </div>

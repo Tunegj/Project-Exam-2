@@ -4,27 +4,27 @@ import { CalendarCheck, MapPin, Users } from "lucide-react";
 import NextImage from "next/image";
 import NextLink from "next/link";
 
-type ManagerVenueProps = {
+type ManagerVenueCardProps = {
   venue: VenueDetails;
 };
 
-export default function ManagerVenueCard({ venue }: ManagerVenueProps) {
+/**
+ * One of the manager's venues on their profile: image, details, bookings count, and links to its bookings and edit page
+ */
+export default function ManagerVenueCard({ venue }: ManagerVenueCardProps) {
   const image = venue.media?.[0];
   const place = [venue.location?.city, venue.location?.country].filter(Boolean).join(", ");
   const bookingCount = venue.bookings?.length ?? 0;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-xl bg-white">
-      <NextLink href={`/venues/${venue.id}`} className="bg-coastal/10 relative block aspect-4/3">
-        {image && (
-          <NextImage
-            src={image.url}
-            alt={image.alt || venue.name}
-            fill
-            unoptimized
-            className="object-cover"
-          />
-        )}
+      <NextLink
+        href={`/venues/${venue.id}`}
+        className="bg-coastal/10 relative block aspect-4/3"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        {image && <NextImage src={image.url} alt="" fill unoptimized className="object-cover" />}
       </NextLink>
 
       <div className="flex flex-1 flex-col gap-1 p-4">

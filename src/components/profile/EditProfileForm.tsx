@@ -97,7 +97,7 @@ export default function EditProfileForm({
         <Button type="submit" isLoading={isSaving}>
           Save profile
         </Button>
-        <Button variant="secondary" onClick={onCancel}>
+        <Button variant="secondary" onClick={onCancel} disabled={isSaving}>
           Cancel
         </Button>
       </div>
