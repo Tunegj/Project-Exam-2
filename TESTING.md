@@ -27,37 +27,40 @@ Also smoke-tested the main flows in Firefox (version):
 
 ## Visitor (not logged in)
 
-| User story                                                  | Page              | Expected result                                                                                              | Desktop | Mobile | Notes / bug          |
-| ----------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------ | ------- | ------ | -------------------- |
-| A visitor can view available venues                         | `/venues` and `/` | I can see a list of venues with basic information                                                            |         |        |                      |
-| A user can search for a specific venue                      | `/venues`         | Results update while typing; the URL gets `?q=`; a clear message if nothing matches                          |         |        | See B1 in bug report |
-| A user can view a specific venue page                       | `/venues/:id`     | I can see detailed information about the venue, including images, description, amenities, location and owner |         |        |                      |
-| A user can view a calendar with available dates for a venue | `/venues/:id`     | Past and booked dates are disabled; free dates can be selected                                               |         |        |                      |
-| A user can not book a venue                                 | `/venues/:id`     | Asked to log in or register; no booking is sent                                                              |         |        |                      |
+| User story                                                  | Page              | Expected result                                                                                              | Desktop | Mobile | Notes / bug                 |
+| ----------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------ | ------- | ------ | --------------------------- |
+| A visitor can view available venues                         | `/venues` and `/` | I can see a list of venues with basic information                                                            | ✅      |        |                             |
+| A user can search for a specific venue                      | `/venues`         | Results update while typing; the URL gets `?q=`; a clear message if nothing matches                          | ✅      |        | See B1 and B2 in bug report |
+| A user can view a specific venue page                       | `/venues/:id`     | I can see detailed information about the venue, including images, description, amenities, location and owner | ✅      |        | See B3 in bug report        |
+| A user can view a calendar with available dates for a venue | `/venues/:id`     | Past and booked dates are disabled; free dates can be selected                                               |         |        |                             |
+| A user can not book a venue                                 | `/venues/:id`     | Asked to log in or register; no booking is sent                                                              |         |        |                             |
 
 ## Customer (logged in)
 
-| User story                                                    | Page          | Expected result                                                                              | Desktop | Mobile | Notes / bug |
-| ------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------- | ------- | ------ | ----------- |
-| A user with a stud.noroff.no email may register as a customer | `/register`   | Success message; can log in; profile says "Customer"                                         |         |        |             |
-| A customer can log in                                         | `/login`      | Redirected; the header shows Profile and Log out                                             |         |        |             |
-| A customer can book a venue                                   | `/venues/:id` | Can select available dates; success message; dates are now disabled in the calendar          |         |        |             |
-| A customer can view their upcoming bookings                   | `/profile`    | The upcoming bookings are under Upcoming, past stays are under Past                          |         |        |             |
-| A customer can cancel a booking                               | `/profile`    | Can cancel an upcoming booking; the booking is removed from Upcoming                         |         |        |             |
-| A customer can upgrade their Avatar                           | `/profile`    | Can paste a new avatar URL; success message; the profile and header shows the updated avatar |         |        |             |
-| A customer can log out                                        | header        | Can log out; redirected; the header now shows Login and Register                             |         |        |             |
+| User story                                                    | Page          | Expected result                                                                              | Desktop | Mobile | Notes / bug        |
+| ------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------- | ------- | ------ | ------------------ |
+| A user with a stud.noroff.no email may register as a customer | `/register`   | Success message; can log in; profile says "Customer"                                         |         |        |                    |
+| A customer can log in                                         | `/login`      | Redirected; the header shows Profile and Log out                                             |         |        |                    |
+| A customer can book a venue                                   | `/venues/:id` | Can select available dates; success message; dates are now disabled in the calendar          |         |        |                    |
+| A customer can view their upcoming bookings                   | `/profile`    | The upcoming bookings are under Upcoming, past stays are under Past                          |         |        |                    |
+| A customer can cancel a booking                               | `/profile`    | Can cancel an upcoming booking; the booking is removed from Upcoming                         |         |        |                    |
+| A customer can upgrade their Avatar                           | `/profile`    | Can paste a new avatar URL; success message; the profile and header shows the updated avatar |         |        | Repeat for manager |
+| A customer can log out                                        | header        | Can log out; redirected; the header now shows Login and Register                             |         |        |                    |
 
 ## Venue Manager (logged in)
 
-| User story                                                         | Page                   | Expected result                                                                                              | Desktop | Mobile | Notes / bug |
-| ------------------------------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------ | ------- | ------ | ----------- |
-| A user with a stud.noroff.no email may register as a venue manager | `/register`            | Success message; can log in; profile says "Venue Manager", My venues tab is visible                          |         |        |             |
-| A venue manager may create a new venue                             | `/venues/create`       | Redirected to the new venue page with the right data                                                         |         |        |             |
-| A venue manager can edit an existing venue                         | `/venues/:id/edit`     | Changes are saved; redirected to the venue page with updated data                                            |         |        |             |
-| A venue manager can delete an existing venue                       | `/venues/:id/edit`     | Venue is removed; redirected to the profile page                                                             |         |        |             |
-| A venue manager can view bookings for a venue they manager         | `/venues/:id/bookings` | Customer, dates, guests and total are shown under Upcoming and Past                                          |         |        |             |
-| A venue manager can not book their own venue                       | `/venues/:id`          | "Your venue" panel instead of the calendar, the mobile bar says "View bookings"                              |         |        |             |
-| A venue manager can book other venues                              | `/venues/:id`          | Can select available dates; success message; dates are now disabled in the calendar, shown under My bookings |         |        |             |
+| User story                                                         | Page                   | Expected result                                                                                              | Desktop | Mobile | Notes / bug        |
+| ------------------------------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------ | ------- | ------ | ------------------ |
+| A user with a stud.noroff.no email may register as a venue manager | `/register`            | Success message; can log in; profile says "Venue Manager", My venues tab is visible                          |         |        |                    |
+| A venue manager can log in                                         | `/login`               | Redirected; the header shows Profile, My venues and Log out                                                  |         |        |                    |
+| A venue manager can upgrade their Avatar                           | `/profile`             | Can paste a new avatar URL; success message; the profile and header shows the updated avatar                 |         |        | Repeat for manager |
+| A venue manager may create a new venue                             | `/venues/create`       | Redirected to the new venue page with the right data                                                         |         |        |                    |
+| A venue manager can edit an existing venue                         | `/venues/:id/edit`     | Changes are saved; redirected to the venue page with updated data                                            |         |        |                    |
+| A venue manager can delete an existing venue                       | `/venues/:id/edit`     | Venue is removed; redirected to the profile page                                                             |         |        |                    |
+| A venue manager can view bookings for a venue they manager         | `/venues/:id/bookings` | Customer, dates, guests and total are shown under Upcoming and Past                                          |         |        |                    |
+| A venue manager can not book their own venue                       | `/venues/:id`          | "Your venue" panel instead of the calendar, the mobile bar says "View bookings"                              |         |        |                    |
+| A venue manager can book other venues                              | `/venues/:id`          | Can select available dates; success message; dates are now disabled in the calendar, shown under My bookings |         |        |                    |
+| A venue manager can log out                                        | header                 | Can log out; redirected; the header now shows Login and Register                                             |         |        |                    |
 
 ## Error cases
 
@@ -80,6 +83,7 @@ Also smoke-tested the main flows in Firefox (version):
 | ------------------------------------------------------ | ------------------------------------------------------------ | --------------------------- | ----- |
 | Keyboard only: menu, search, calendar, booking, popups | Everything is reachable; focus is visible; Esc closes popups |                             |       |
 | Lighthouse accessibility score (home, venue, profile)  | 90+                                                          | See Lighthouse report below |       |
+| W3C HTML validator                                     | No errors                                                    |                             |       |
 | WAVE on the main pages                                 | No errors                                                    |                             |       |
 | 375px, 768px, 1024px viewport widths                   | No horizontal scroll; nothing cut off                        |                             |       |
 
@@ -108,6 +112,8 @@ Screenshots: `docs/lighthouse`
 
 ## Bugs found
 
-| Bug                                                                                                               | Ticket | Status |
-| ----------------------------------------------------------------------------------------------------------------- | ------ | ------ |
-| When searching on `/venues` and clicking on venues link the search stays persistent instead of showing all venues | #50    |        |
+| #   | Bug                                                                                                                      | Ticket | Status |
+| --- | ------------------------------------------------------------------------------------------------------------------------ | ------ | ------ |
+| #B1 | When searching on `/venues` and clicking on venues link the search stays persistent instead of showing all venues        | #50    | ✅     |
+| #B2 | On `/` the search is not live and does not have a button to execute search, this can be confusing for some mobile users. | #51    | ✅     |
+| #B3 | Not possible to swipe on the images on mobile devices                                                                    | #52    |        |

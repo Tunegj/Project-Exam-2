@@ -57,10 +57,19 @@ export default function VenueSearch({ initialQuery = "", live = false }: VenueSe
         name="q"
         type="search"
         placeholder="Search for venues..."
-        className="text-navy focus:ring-coastal border-muted h-12 w-full rounded-lg border bg-white pr-4 pl-10 outline-none focus:ring-2"
+        className={`text-navy focus:ring-coastal border-muted h-12 w-full rounded-lg border bg-white ${live ? "pr-4" : "pr-24"} pl-10 outline-none focus:ring-2`}
         value={text}
         onChange={(event) => setText(event.target.value)}
+        enterKeyHint="search"
       />
+      {!live && (
+        <button
+          type="submit"
+          className="bg-coastal absolute top-1/2 right-1 -translate-y-1/2 rounded-md px-4 py-2 font-medium text-white"
+        >
+          Search
+        </button>
+      )}
     </form>
   );
 }
