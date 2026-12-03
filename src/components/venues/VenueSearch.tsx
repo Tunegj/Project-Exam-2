@@ -3,7 +3,7 @@
 import { useDebounce } from "@/hooks/useDebounce";
 import { Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useId, useState, type SubmitEvent } from "react";
+import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
 
 type VenueSearchProps = {
   initialQuery?: string;
@@ -21,18 +21,28 @@ export default function VenueSearch({ initialQuery = "", live = false }: VenueSe
   const [text, setText] = useState(initialQuery);
   const debouncedText = useDebounce(text.trim(), 400);
   const inputId = useId();
+  const lastQuery = useRef(initialQuery);
+
+  /** Resets the box when the URL changes from outside, e.g. the Venues link. */
+  useEffect(() => {
+    if (initialQuery !== lastQuery.current) {
+      lastQuery.current = initialQuery;
+      setText(initialQuery);
+    }
+  }, [initialQuery]);
 
   useEffect(() => {
-    if (!live || debouncedText === initialQuery) return;
-
+    if (!live || debouncedText === lastQuery.current) return;
+    lastQuery.current = debouncedText;
     const url = debouncedText ? `${pathname}?q=${encodeURIComponent(debouncedText)}` : pathname;
     router.replace(url, { scroll: false });
-  }, [debouncedText, initialQuery, pathname, router, live]);
+  }, [debouncedText, pathname, router, live]);
 
   /** Goes to /venues with the search text when the form is submitted. */
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = text.trim();
+    lastQuery.current = query;
     router.push(query ? `/venues?q=${encodeURIComponent(query)}` : "/venues");
   }
 
