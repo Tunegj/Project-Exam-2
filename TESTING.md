@@ -13,7 +13,7 @@ Manual test of every user story in the Holidaze brief, plus error cases, on desk
 | Desktop                    | Chrome (158.0.8127.108, 64-bit)                    |
 | Mobile                     | Devtools at 375px, Chrome (158.0.8127.108, 64-bit) |
 
-Also smoke-tested the main flows in Firefox (version):
+Also smoke-tested the main flows in Firefox (version): browse, open a venue, book, open the profile, and open the mobile menu.
 
 **Result key**
 
@@ -81,7 +81,7 @@ Also smoke-tested the main flows in Firefox (version):
 
 | Check                                                  | Expected result                                              | Result                                                                                                                                                                                                                   | Notes |
 | ------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
-| Keyboard only: menu, search, calendar, booking, popups | Everything is reachable; focus is visible; Esc closes popups |                                                                                                                                                                                                                          |       |
+| Keyboard only: menu, search, calendar, booking, popups | Everything is reachable; focus is visible; Esc closes popups | ✅ Menu, search, calendar, booking and popups all reachable with Tab, Space and Enter. Focus is always visible, and Esc closes popups.                                                                                   |       |
 | Lighthouse accessibility score (home, venue, profile)  | 90+                                                          | See Lighthouse report below                                                                                                                                                                                              |       |
 | W3C HTML validator                                     | No errors                                                    | No errors. Only info messages about trailing slashes on void elements, which React/Next.js generates.                                                                                                                    |       |
 | WAVE on the main pages                                 | No errors                                                    | ✅ 0 errors and 0 alerts on all main pages, AIM score 10/10. One contrast error on the home hero heading was a false positive (white text on a dark image overlay), fixed by adding a navy background colour to the hero |       |
