@@ -60,22 +60,22 @@ Also smoke-tested the main flows in Firefox (version):
 | A venue manager can view bookings for a venue they manager         | `/venues/:id/bookings` | Customer, dates, guests and total are shown under Upcoming and Past                                          | ✅      | ✅     |                      |
 | A venue manager can not book their own venue                       | `/venues/:id`          | "Your venue" panel instead of the calendar, the mobile bar says "View bookings"                              | ✅      | ✅     |                      |
 | A venue manager can book other venues                              | `/venues/:id`          | Can select available dates; success message; dates are now disabled in the calendar, shown under My bookings | ✅      | ✅     |                      |
-| A venue manager can log out                                        | header                 | Can log out; redirected; the header now shows Login and Register                                             |         |        |                      |
+| A venue manager can log out                                        | header                 | Can log out; redirected; the header now shows Login and Register                                             | ✅      | ✅     | See B6 in bug report |
 
 ## Error cases
 
-| Case                  | Steps                                                                                          | Expected result                                                   | Desktop | Mobile | Notes / Bug |
-| --------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------- | ------ | ----------- |
-| Wrong login           | Log in with the wrong password                                                                 | Clear error message; stays on the login page                      |         |        |             |
-| Invalid register form | Use a non-student email, a short password, mistmatch passwords, and a name with spaces         | An error under each field; focus moves to the first error         |         |        |             |
-| Name already taken    | Use a name that is already registered                                                          | The API error is shown                                            |         |        |             |
-| Invalid venue form    | Leave the name empty, set price 0, use an image URL without http                               | An error under each field; nothing is sent                        |         |        |             |
-| Booked dates          | Try to select a range across booked dates                                                      | Not possible, or a clear message is shown                         |         |        |             |
-| Too many guests       | Try more guests than maxGuests                                                                 | The + button disables at the maxGuests limit                      |         |        |             |
-| Checkout day          | Book a stay that starts on another booking's end date                                          | Allowed by the API                                                |         |        |             |
-| Broken avatar URL     | Save a non-image URL as the avatar                                                             | the API error is shown; initials stay                             |         |        |             |
-| Protected pages       | Open `/profile` and `/venues/create` without being logged in, try to edit someone else's venue | Redirected to the login page, or a "not allowed" message is shown |         |        |             |
-| No network            | DevTools --> Offline, then load venues                                                         | "Could not reach server" message                                  |         |        |             |
+| Case                  | Steps                                                                                          | Expected result                                                   | Desktop | Mobile | Notes / Bug          |
+| --------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------- | ------ | -------------------- |
+| Wrong login           | Log in with the wrong password                                                                 | Clear error message; stays on the login page                      | ✅      | ✅     |                      |
+| Invalid register form | Use a non-student email, a short password, mistmatch passwords, and a name with spaces         | An error under each field; focus moves to the first error         | ✅      | ✅     |                      |
+| Name already taken    | Use a name that is already registered                                                          | The API error is shown                                            | ✅      | ✅     |                      |
+| Invalid venue form    | Leave the name empty, set price 0, use an image URL without http                               | An error under each field; nothing is sent                        | ✅      | ✅     |                      |
+| Booked dates          | Try to select a range across booked dates                                                      | Not possible, or a clear message is shown                         | ✅      | ✅     |                      |
+| Too many guests       | Try more guests than maxGuests                                                                 | The + button disables at the maxGuests limit                      | ✅      | ✅     |                      |
+| Checkout day          | Book a stay that starts on another booking's end date                                          | Allowed by the API                                                | ❌      | ❌     | See B8 in bug report |
+| Broken avatar URL     | Save a non-image URL as the avatar                                                             | the API error is shown; initials stay                             |         |        |                      |
+| Protected pages       | Open `/profile` and `/venues/create` without being logged in, try to edit someone else's venue | Redirected to the login page, or a "not allowed" message is shown |         |        |                      |
+| No network            | DevTools --> Offline, then load venues                                                         | "Could not reach server" message                                  |         |        |                      |
 
 ## Accessibility and responsive checks
 
@@ -120,3 +120,5 @@ Screenshots: `docs/lighthouse`
 | #B4 | Missing success message on edit profile page                                                                                                                           | #53    | ✅     |
 | #B5 | Missing success message on edit profile                                                                                                                                | #53    | ✅     |
 | #B6 | Site broke because of a white space in front of the avatar URL on profile page. Added trimming of the URL before saving and displaying it, and for data already saved. | #54    | ✅     |
+| #B7 | Pointer cursor missing on logout button. Added it to global styles                                                                                                     |        | ✅     |
+| #B8 | Checkout day booking not allowed by the API                                                                                                                            | #55    | ✅     |
