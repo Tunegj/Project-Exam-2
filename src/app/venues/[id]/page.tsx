@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: VenuePageProps): Promise<Meta
   return {
     title: `${venue.name} | Holidaze`,
     description:
-      venue.description.trim().slice(0, 155) || `Book a stay at ${venue.name} on Holidaze`,
+      venue.description.trim().slice(0, 155) || `Book a stay at ${venue.name} on Holidaze.`,
   };
 }
 
