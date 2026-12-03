@@ -15,7 +15,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy text-ivory mt-auto">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-12">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-8 md:px-12 lg:flex-row lg:items-center lg:justify-between">
         <NextLink href="/" className="font-serif text-2xl">
           Holidaze
         </NextLink>

@@ -23,7 +23,7 @@ async function TopRatedVenues() {
 export default function HomePage() {
   return (
     <div className="py-8">
-      <section className="relative mb-16 flex min-h-80 items-end overflow-hidden rounded-2xl md:min-h-112">
+      <section className="bg-navy relative mb-16 flex min-h-80 items-end overflow-hidden rounded-2xl md:min-h-112">
         <NextImage
           src="/images/hero.jpg"
           alt=""

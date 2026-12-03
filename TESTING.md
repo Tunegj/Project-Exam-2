@@ -79,13 +79,13 @@ Also smoke-tested the main flows in Firefox (version):
 
 ## Accessibility and responsive checks
 
-| Check                                                  | Expected result                                              | Result                      | Notes |
-| ------------------------------------------------------ | ------------------------------------------------------------ | --------------------------- | ----- |
-| Keyboard only: menu, search, calendar, booking, popups | Everything is reachable; focus is visible; Esc closes popups |                             |       |
-| Lighthouse accessibility score (home, venue, profile)  | 90+                                                          | See Lighthouse report below |       |
-| W3C HTML validator                                     | No errors                                                    |                             |       |
-| WAVE on the main pages                                 | No errors                                                    |                             |       |
-| 375px, 768px, 1024px viewport widths                   | No horizontal scroll; nothing cut off                        |                             |       |
+| Check                                                  | Expected result                                              | Result                                                                                                                                                                                                                   | Notes |
+| ------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
+| Keyboard only: menu, search, calendar, booking, popups | Everything is reachable; focus is visible; Esc closes popups |                                                                                                                                                                                                                          |       |
+| Lighthouse accessibility score (home, venue, profile)  | 90+                                                          | See Lighthouse report below                                                                                                                                                                                              |       |
+| W3C HTML validator                                     | No errors                                                    | No errors. Only info messages about trailing slashes on void elements, which React/Next.js generates.                                                                                                                    |       |
+| WAVE on the main pages                                 | No errors                                                    | ✅ 0 errors and 0 alerts on all main pages, AIM score 10/10. One contrast error on the home hero heading was a false positive (white text on a dark image overlay), fixed by adding a navy background colour to the hero |       |
+| 375px, 768px, 1024px viewport widths                   | No horizontal scroll; nothing cut off                        | See B10 in bug report                                                                                                                                                                                                    |       |
 
 ---
 
@@ -93,18 +93,31 @@ Also smoke-tested the main flows in Firefox (version):
 
 Ran in Chrome DevTools in an incognito window, on the deployed site.
 
+Scores from the first run. See Fixed after testing for retest results.
+
 | Page                | Device  | Performance | Accessibility | Best practices | SEO   |
 | ------------------- | ------- | ----------- | ------------- | -------------- | ----- |
 | Home `/`            | Desktop | `100`       | `100`         | `100`          | `100` |
-| Home `/`            | Mobile  |             |               |                |       |
+| Home `/`            | Mobile  | `89`        | `100`         | `100`          | `100` |
 | Venues `/venues`    | Desktop | `98`        | `98`          | `100`          | `100` |
-| Venues `/venues`    | Mobile  |             |               |                |       |
+| Venues `/venues`    | Mobile  | `87`        | `98`          | `100`          | `100` |
 | Venue `/venues/:id` | Desktop | `98`        | `100`         | `100`          | `91`  |
-| Venue `/venues/:id` | Mobile  |             |               |                |       |
+| Venue `/venues/:id` | Mobile  | `89`        | `100`         | `100`          | `91`  |
 | Profile `/profile`  | Desktop | `98`        | `100`         | `100`          | `100` |
-| Profile `/profile`  | Mobile  |             |               |                |       |
+| Profile `/profile`  | Mobile  | `81`        | `98`          | `100`          | `100` |
 
 **Fixed after testing**
+
+| Page                                 | Issue found                                                                            | Fix                                                                           | Result                              |
+| ------------------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------- |
+| Profile `/profile`                   | Layout shift (CLS 0.18): the footer jumped twice while the profile and bookings loaded | Gave the page a minimum height in every loading state                         | Layout shift gone, performance `87` |
+| Venue `/venues/:id`                  | SEO 91: missing meta description for a venue without a description                     | Fallback description, and metadata rendered in the `head` (`htmlLimitedBots`) | SEO 100                             |
+| Venues `/venues`, Profile `/profile` | Accessibility 98: headings skipped from `h1` to `h3`                                   | Venue cards use `h2` when they sit directly under the page heading            | Accessibility 100                   |
+
+**Known limitations**
+
+- Mobile performance (87 to 89) is mainly limited by venue images. They are user-provided external URLs loaded at full size (up to 9 MB on `/venues`). Future improvement: enable Next.js image optimisation for remote images.
+- "Legacy JavaScript" and "Render-blocking requests" come from Next.js defaults and were left as they are.
 
 Downloaded reports: `docs/lighthouse`
 
@@ -112,14 +125,15 @@ Downloaded reports: `docs/lighthouse`
 
 ## Bugs found
 
-| #   | Bug                                                                                                                                                                         | Ticket | Status |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ |
-| #B1 | When searching on `/venues` and clicking on venues link the search stays persistent instead of showing all venues                                                           | #50    | ✅     |
-| #B2 | On `/` the search is not live and does not have a button to execute search, this can be confusing for some mobile users. Added search button                                | #51    | ✅     |
-| #B3 | Not possible to swipe on the images on mobile devices                                                                                                                       | #52    | ✅     |
-| #B4 | Missing success message on edit profile page                                                                                                                                | #53    | ✅     |
-| #B5 | Missing success message on edit venue                                                                                                                                       | #53    | ✅     |
-| #B6 | Site broke because of a white space in front of the avatar URL on profile page. Added trimming of the URL before saving and displaying it, and for data already saved.      | #54    | ✅     |
-| #B7 | Pointer cursor missing on logout button. Added it to global styles                                                                                                          | ➖     | ✅     |
-| #B8 | Checkout day booking not allowed by the API                                                                                                                                 | #55    | ✅     |
-| #B9 | `/venues/create` only showed a generic error message. Changed it so non-logged in users get a link to login page, and Customers are informed that they cannot create venues | #56    | ✅     |
+| #    | Bug                                                                                                                                                                                                                 | Ticket | Status |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ |
+| #B1  | When searching on `/venues` and clicking on venues link the search stays persistent instead of showing all venues                                                                                                   | #50    | ✅     |
+| #B2  | On `/` the search is not live and does not have a button to execute search, this can be confusing for some mobile users. Added search button                                                                        | #51    | ✅     |
+| #B3  | Not possible to swipe on the images on mobile devices                                                                                                                                                               | #52    | ✅     |
+| #B4  | Missing success message on edit profile page                                                                                                                                                                        | #53    | ✅     |
+| #B5  | Missing success message on edit venue                                                                                                                                                                               | #53    | ✅     |
+| #B6  | Site broke because of a white space in front of the avatar URL on profile page. Added trimming of the URL before saving and displaying it, and for data already saved.                                              | #54    | ✅     |
+| #B7  | Pointer cursor missing on logout button. Added it to global styles                                                                                                                                                  | ➖     | ✅     |
+| #B8  | Checkout day booking not allowed by the API                                                                                                                                                                         | #55    | ✅     |
+| #B9  | `/venues/create` only showed a generic error message. Changed it so non-logged in users get a link to login page, and Customers are informed that they cannot create venues                                         | #56    | ✅     |
+| #B10 | At 768px the profile used two columns too early, so booking cards were squeezed. The footer and the manager card buttons were cramped too. Moved the two-column layout to 1024px, and stopped the buttons wrapping. | ➖     | ✅     |

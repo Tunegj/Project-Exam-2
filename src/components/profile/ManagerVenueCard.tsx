@@ -51,16 +51,16 @@ export default function ManagerVenueCard({ venue }: ManagerVenueCardProps) {
           <span className="font-medium">{formatPrice(venue.price)}</span> / night
         </p>
 
-        <div className="mt-auto grid grid-cols-2 gap-3 pt-4">
+        <div className="mt-auto flex flex-wrap gap-3 pt-4">
           <NextLink
             href={`/venues/${venue.id}/bookings`}
-            className="border-coastal text-coastal rounded-lg border px-3 py-2 text-center text-sm"
+            className="border-coastal text-coastal flex-1 rounded-lg border px-3 py-2 text-center text-sm whitespace-nowrap"
           >
             View bookings
           </NextLink>
           <NextLink
             href={`/venues/${venue.id}/edit`}
-            className="border-coastal text-coastal rounded-lg border px-3 py-2 text-center text-sm"
+            className="border-coastal text-coastal flex-1 rounded-lg border px-3 py-2 text-center text-sm whitespace-nowrap"
           >
             Edit venue
           </NextLink>

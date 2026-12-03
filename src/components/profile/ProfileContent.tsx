@@ -72,7 +72,7 @@ export default function ProfileContent() {
         )}
       </div>
 
-      <section className="grid gap-10 pb-12 md:grid-cols-[18rem_1fr]">
+      <section className="grid gap-10 pb-12 lg:grid-cols-[18rem_1fr]">
         <div>
           <div className="relative -mt-12 ml-6 w-fit">
             <Avatar
@@ -112,7 +112,7 @@ export default function ProfileContent() {
             {successMessage}
           </p>
         </div>
-        <div className="md:pt-16">
+        <div className="lg:pt-16">
           {profile.venueManager ? <ManagerTabs /> : <ProfileBookings />}
         </div>
       </section>
