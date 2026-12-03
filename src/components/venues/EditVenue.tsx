@@ -55,7 +55,7 @@ export default function EditVenue({ id }: EditVenueProps) {
   /** Saves the changes, then goes back to the venue page. */
   async function handleUpdate(data: VenueInput) {
     await updateVenue(id, data, token);
-    router.push(`/venues/${id}`);
+    router.push(`/venues/${id}?updated=1`);
   }
 
   return (

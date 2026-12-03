@@ -21,6 +21,7 @@ export default function ProfileContent() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState("");
   const [isEditing, setIsEditing] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
     if (!user) return;
@@ -44,6 +45,7 @@ export default function ProfileContent() {
     setProfile(updated);
     updateUser({ avatar: updated.avatar });
     setIsEditing(false);
+    setSuccessMessage("Profile updated.");
   }
 
   if (!user) return null;
@@ -95,10 +97,20 @@ export default function ProfileContent() {
               onCancel={() => setIsEditing(false)}
             />
           ) : (
-            <Button variant="secondary" className="mt-6" onClick={() => setIsEditing(true)}>
+            <Button
+              variant="secondary"
+              className="mt-6"
+              onClick={() => {
+                setSuccessMessage("");
+                setIsEditing(true);
+              }}
+            >
               Edit profile
             </Button>
           )}
+          <p role="status" className="mt-3 text-sm text-green-700">
+            {successMessage}
+          </p>
         </div>
         <div className="md:pt-16">
           {profile.venueManager ? <ManagerTabs /> : <ProfileBookings />}

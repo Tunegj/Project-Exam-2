@@ -141,7 +141,12 @@ export default function VenueForm({
 
     setIsLoading(true);
     try {
-      await onSubmit(venue);
+      await onSubmit({
+        ...venue,
+        name: venue.name.trim(),
+        description: venue.description.trim(),
+        media: media.map((image) => ({ url: image.url.trim(), alt: image.alt.trim() })),
+      });
     } catch (error) {
       setApiError(
         error instanceof ApiError ? error.message : "Could not save the venue. Please try again.",
@@ -247,8 +252,14 @@ export default function VenueForm({
             className="flex flex-col gap-4 rounded-xl bg-white p-4 sm:flex-row"
           >
             <div className="bg-coastal/10 relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-lg sm:w-40">
-              {image.url.startsWith("http") && (
-                <NextImage src={image.url} alt="" fill unoptimized className="object-cover" />
+              {image.url.trim().startsWith("http") && (
+                <NextImage
+                  src={image.url.trim()}
+                  alt=""
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
               )}
             </div>
             <div className="flex flex-1 flex-col gap-3">

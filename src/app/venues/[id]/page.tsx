@@ -15,7 +15,7 @@ import { cache } from "react";
 
 type VenuePageProps = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ created?: string }>;
+  searchParams: Promise<{ created?: string; updated?: string }>;
 };
 
 /** Gets the venue once per request, or shows the 404 page if it doesn't exist. */
@@ -41,11 +41,17 @@ export async function generateMetadata({ params }: VenuePageProps): Promise<Meta
 
 /**
  * Venue page: gallery, details, amenities, host and booking card.
- * Shows a success message when coming from "Create venue".
+ * Shows a success message when coming from "Create venue" or "Edit venue".
  */
 export default async function VenuePage({ params, searchParams }: VenuePageProps) {
   const { id } = await params;
-  const { created } = await searchParams;
+  const { created, updated } = await searchParams;
+  const successMessage =
+    created === "1"
+      ? "Your venue has been created."
+      : updated === "1"
+        ? "Your changes have been saved."
+        : "";
   const venue = await loadVenue(id);
   const { city, country } = venue.location;
   const place = [city, country].filter(Boolean).join(", ") || "Location unknown";
@@ -53,12 +59,12 @@ export default async function VenuePage({ params, searchParams }: VenuePageProps
   return (
     <div className="pt-8 md:pb-8">
       <BackLink fallbackHref="/venues" />
-      {created === "1" && (
+      {successMessage && (
         <p
           role="status"
           className="bg-sage/10 text-navy border-sage mt-4 rounded-lg border px-4 py-3"
         >
-          Your venue has been created.
+          {successMessage}
         </p>
       )}
       <h1 className="mt-4 mb-2 text-4xl">{venue.name}</h1>

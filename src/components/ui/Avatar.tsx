@@ -39,7 +39,7 @@ export default function Avatar({ name, avatar, className = "size-10 text-sm" }: 
 
   return (
     <NextImage
-      src={avatar.url}
+      src={avatar.url.trim()}
       alt={avatar.alt || `${name}'s avatar`}
       width={96}
       height={96}

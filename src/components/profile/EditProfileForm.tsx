@@ -37,7 +37,7 @@ export default function EditProfileForm({
     try {
       const updated = await updateProfile(
         profile.name,
-        { avatar: { url, alt: `${profile.name}'s avatar` }, bio: bio.trim() },
+        { avatar: { url: url.trim(), alt: `${profile.name}'s avatar` }, bio: bio.trim() },
         token,
       );
       onSaved(updated);
