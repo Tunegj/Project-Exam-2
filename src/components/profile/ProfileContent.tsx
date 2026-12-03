@@ -51,14 +51,14 @@ export default function ProfileContent() {
   if (!user) return null;
   if (error)
     return (
-      <p role="alert" className="text-error py-12">
+      <p role="alert" className="text-error min-h-screen py-12">
         {error}
       </p>
     );
-  if (!profile) return <p className="text-muted py-12">Loading profile...</p>;
+  if (!profile) return <p className="text-muted min-h-screen py-12">Loading profile...</p>;
 
   return (
-    <div className="py-8">
+    <div className="min-h-screen py-8">
       <div className="bg-coastal/20 relative h-40 overflow-hidden rounded-xl md:h-56">
         {profile.banner?.url && (
           <NextImage
