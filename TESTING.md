@@ -29,19 +29,19 @@ Also smoke-tested the main flows in Firefox (version):
 
 | User story                                                  | Page              | Expected result                                                                                              | Desktop | Mobile | Notes / bug                 |
 | ----------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------ | ------- | ------ | --------------------------- |
-| A visitor can view available venues                         | `/venues` and `/` | I can see a list of venues with basic information                                                            | ✅      |        |                             |
-| A user can search for a specific venue                      | `/venues`         | Results update while typing; the URL gets `?q=`; a clear message if nothing matches                          | ✅      |        | See B1 and B2 in bug report |
-| A user can view a specific venue page                       | `/venues/:id`     | I can see detailed information about the venue, including images, description, amenities, location and owner | ✅      |        | See B3 in bug report        |
-| A user can view a calendar with available dates for a venue | `/venues/:id`     | Past and booked dates are disabled; free dates can be selected                                               |         |        |                             |
-| A user can not book a venue                                 | `/venues/:id`     | Asked to log in or register; no booking is sent                                                              |         |        |                             |
+| A visitor can view available venues                         | `/venues` and `/` | I can see a list of venues with basic information                                                            | ✅      | ✅     |                             |
+| A user can search for a specific venue                      | `/venues`         | Results update while typing; the URL gets `?q=`; a clear message if nothing matches                          | ✅      | ✅     | See B1 and B2 in bug report |
+| A user can view a specific venue page                       | `/venues/:id`     | I can see detailed information about the venue, including images, description, amenities, location and owner | ✅      | ✅     | See B3 in bug report        |
+| A user can view a calendar with available dates for a venue | `/venues/:id`     | Past and booked dates are disabled; free dates can be selected                                               | ✅      | ✅     |                             |
+| A user can not book a venue                                 | `/venues/:id`     | Asked to log in or register; no booking is sent                                                              | ✅      | ✅     |                             |
 
 ## Customer (logged in)
 
 | User story                                                    | Page          | Expected result                                                                              | Desktop | Mobile | Notes / bug        |
 | ------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------- | ------- | ------ | ------------------ |
-| A user with a stud.noroff.no email may register as a customer | `/register`   | Success message; can log in; profile says "Customer"                                         |         |        |                    |
-| A customer can log in                                         | `/login`      | Redirected; the header shows Profile and Log out                                             |         |        |                    |
-| A customer can book a venue                                   | `/venues/:id` | Can select available dates; success message; dates are now disabled in the calendar          |         |        |                    |
+| A user with a stud.noroff.no email may register as a customer | `/register`   | Success message; can log in; profile says "Customer"                                         | ✅      | ✅     |                    |
+| A customer can log in                                         | `/login`      | Redirected; the header shows Profile and Log out                                             | ✅      | ✅     |                    |
+| A customer can book a venue                                   | `/venues/:id` | Can select available dates; success message; dates are now disabled in the calendar          | ✅      | ✅     |                    |
 | A customer can view their upcoming bookings                   | `/profile`    | The upcoming bookings are under Upcoming, past stays are under Past                          |         |        |                    |
 | A customer can cancel a booking                               | `/profile`    | Can cancel an upcoming booking; the booking is removed from Upcoming                         |         |        |                    |
 | A customer can upgrade their Avatar                           | `/profile`    | Can paste a new avatar URL; success message; the profile and header shows the updated avatar |         |        | Repeat for manager |

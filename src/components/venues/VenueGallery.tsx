@@ -3,11 +3,12 @@
 import type { Venue } from "@/types/api";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import NextImage from "next/image";
-import { useState } from "react";
+import { useRef, useState, type TouchEvent } from "react";
 
 const FALLBACK_IMAGE = "/venue-placeholder.svg";
 const MAX_DESKTOP_THUMBS = 8;
 const DESKTOP_COLS = ["", "md:grid-cols-1", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-4"];
+const SWIPE_THRESHOLD = 50;
 
 type GalleryImageProps = {
   url: string;
@@ -50,14 +51,34 @@ export default function VenueGallery({ media, name }: VenueGalleryProps) {
   const cols = desktopThumbs <= 2 ? 1 : desktopThumbs <= 4 ? 2 : desktopThumbs <= 6 ? 3 : 4;
   const hiddenCount = count - MAX_DESKTOP_THUMBS;
 
+  const touchStartX = useRef<number | null>(null);
+
   /** Moves to the previous (-1) or next (1) image, wrapping around at the ends. */
   function show(step: number) {
     setSelected((index) => (index + step + count) % count);
   }
 
+  function handleTouchStart(event: TouchEvent) {
+    touchStartX.current = event.touches[0].clientX;
+  }
+
+  function handleTouchEnd(event: TouchEvent) {
+    if (count < 2 || touchStartX.current === null) return;
+    if (touchStartX.current === null) return;
+    const touchEndX = event.changedTouches[0].clientX;
+    const diff = touchEndX - touchStartX.current;
+    if (diff > SWIPE_THRESHOLD) show(-1);
+    if (diff < -SWIPE_THRESHOLD) show(1);
+    touchStartX.current = null;
+  }
+
   return (
     <div className={`mb-8 md:grid md:aspect-5/2 md:gap-3 ${count > 1 ? "md:grid-cols-2" : ""}`}>
-      <div className="bg-navy/10 relative aspect-4/3 overflow-hidden rounded-xl md:aspect-auto">
+      <div
+        className="bg-navy/10 relative aspect-4/3 touch-pan-y overflow-hidden rounded-xl md:aspect-auto"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <GalleryImage key={selected} url={current?.url ?? ""} alt={current?.alt || name} priority />
 
         {count > 1 && (
