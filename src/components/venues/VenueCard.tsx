@@ -11,13 +11,15 @@ const FALLBACK_IMAGE = "/venue-placeholder.svg";
 
 type VenueCardProps = {
   venue: Venue;
+  headingLevel?: "h2" | "h3";
 };
 
 /**
  * One venue in the venue list: image, name, city, rating, guests and price.
  * The whole card links to the venue page.
+ * @param - props.headingLevel - h2 when the card sits directly under the page h1, otherwise h3(default)
  */
-export default function VenueCard({ venue }: VenueCardProps) {
+export default function VenueCard({ venue, headingLevel: Heading = "h3" }: VenueCardProps) {
   const image = venue.media?.[0];
   const [hasError, setHasError] = useState(false);
   const imageUrl = !image?.url || hasError ? FALLBACK_IMAGE : image.url;
@@ -41,7 +43,7 @@ export default function VenueCard({ venue }: VenueCardProps) {
       </div>
 
       <div className="flex flex-col gap-1 p-4">
-        <h3 className="text-navy text-2xl group-hover:underline">{venue.name}</h3>
+        <Heading className="text-navy text-2xl group-hover:underline">{venue.name}</Heading>
         <p className="text-muted text-sm">{city}</p>
 
         <div className="text-muted mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">

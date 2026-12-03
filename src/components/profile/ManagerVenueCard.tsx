@@ -24,15 +24,17 @@ export default function ManagerVenueCard({ venue }: ManagerVenueCardProps) {
         tabIndex={-1}
         aria-hidden="true"
       >
-        {image && <NextImage src={image.url} alt="" fill unoptimized className="object-cover" />}
+        {image && (
+          <NextImage src={image.url.trim()} alt="" fill unoptimized className="object-cover" />
+        )}
       </NextLink>
 
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="text-navy font-serif text-xl">
+        <h2 className="text-navy font-serif text-xl">
           <NextLink href={`/venues/${venue.id}`} className="hover:underline">
             {venue.name}
           </NextLink>
-        </h3>
+        </h2>
         {place && (
           <p className="text-muted flex items-center gap-2 text-sm">
             <MapPin size={14} aria-hidden="true" /> {place}

@@ -112,7 +112,7 @@ export default function VenueList({ query = "" }: VenueListProps) {
       <ul className={`w-full ${gridClasses}`}>
         {venues.map((venue) => (
           <li key={venue.id}>
-            <VenueCard venue={venue} />
+            <VenueCard venue={venue} headingLevel="h2" />
           </li>
         ))}
       </ul>
