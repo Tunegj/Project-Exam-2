@@ -77,7 +77,7 @@ export default async function VenuePage({ params, searchParams }: VenuePageProps
 
       <div className="grid gap-8 md:grid-cols-[1fr_22rem] md:items-start">
         <div>
-          <ul className="text-muted mb-8 flex flex-col gap-1 text-sm">
+          <ul className="text-muted mb-8 flex flex-col gap-2 text-sm">
             <li className="flex items-center gap-2">
               <Star
                 aria-hidden
