@@ -8,6 +8,10 @@ type VenueSectionProps = {
   venues: Venue[];
 };
 
+const listClass =
+  "-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4";
+const itemClass = "w-4/5 shrink-0 snap-start sm:w-auto";
+
 /**
  * A titled row of venue cards on the home page, with a "See all venues" link.
  */
@@ -23,9 +27,9 @@ export default function VenueSection({ title, venues }: VenueSectionProps) {
       {venues.length === 0 ? (
         <p className="text-muted">No venues to show yet.</p>
       ) : (
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className={listClass}>
           {venues.map((venue) => (
-            <li key={venue.id}>
+            <li key={venue.id} className={itemClass}>
               <VenueCard venue={venue} />
             </li>
           ))}
@@ -46,9 +50,11 @@ export function VenueSectionSkeleton({ title }: VenueSectionSkeletonProps) {
       <h2 className="mb-6 text-3xl">{title}</h2>
       <div role="status">
         <span className="sr-only">Loading venues...</span>
-        <div aria-hidden className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div aria-hidden className={listClass}>
           {Array.from({ length: 4 }, (_, i) => (
-            <VenueCardSkeleton key={i} />
+            <div key={i} className={itemClass}>
+              <VenueCardSkeleton />
+            </div>
           ))}
         </div>
       </div>

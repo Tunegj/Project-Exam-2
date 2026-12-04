@@ -13,7 +13,7 @@ Manual test of every user story in the Holidaze brief, plus error cases, on desk
 | Desktop                    | Chrome (158.0.8127.108, 64-bit)                    |
 | Mobile                     | Devtools at 375px, Chrome (158.0.8127.108, 64-bit) |
 
-Also smoke-tested the main flows in Firefox (version): browse, open a venue, book, open the profile, and open the mobile menu.
+Also smoke-tested the main flows in Firefox: browse, open a venue, book, open the profile, and open the mobile menu. No issues found.
 
 **Result key**
 
@@ -64,28 +64,28 @@ Also smoke-tested the main flows in Firefox (version): browse, open a venue, boo
 
 ## Error cases
 
-| Case                  | Steps                                                                                          | Expected result                                                   | Desktop | Mobile | Bug                  | Notes                    |
-| --------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------- | ------ | -------------------- | ------------------------ |
-| Wrong login           | Log in with the wrong password                                                                 | Clear error message; stays on the login page                      | ✅      | ✅     |                      |                          |
-| Invalid register form | Use a non-student email, a short password, mistmatch passwords, and a name with spaces         | An error under each field; focus moves to the first error         | ✅      | ✅     |                      |                          |
-| Name already taken    | Use a name that is already registered                                                          | The API error is shown                                            | ✅      | ✅     |                      |                          |
-| Invalid venue form    | Leave the name empty, set price 0, use an image URL without http                               | An error under each field; nothing is sent                        | ✅      | ✅     |                      |                          |
-| Booked dates          | Try to select a range across booked dates                                                      | Not possible, or a clear message is shown                         | ✅      | ✅     |                      |                          |
-| Too many guests       | Try more guests than maxGuests                                                                 | The + button disables at the maxGuests limit                      | ✅      | ✅     |                      |                          |
-| Checkout day          | Book a stay that starts on another booking's end date                                          | Allowed by the API                                                | ❌      | ❌     | See B8 in bug report | B8 fixed and retested ✅ |
-| Broken avatar URL     | Save a non-image URL as the avatar                                                             | the API error is shown; initials stay                             | ✅      | ✅     |                      |                          |
-| Protected pages       | Open `/profile` and `/venues/create` without being logged in, try to edit someone else's venue | Redirected to the login page, or a "not allowed" message is shown | ❌      | ❌     | See B9 in bug report | B9 fixed and retested ✅ |
-| No network            | DevTools --> Offline, then load venues                                                         | "Could not reach server" message                                  | ✅      | ✅     |                      |
+| Case                  | Steps                                                                                          | Expected result                                                    | Desktop | Mobile | Bug                  | Notes                    |
+| --------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------- | ------ | -------------------- | ------------------------ |
+| Wrong login           | Log in with the wrong password                                                                 | Clear error message; stays on the login page                       | ✅      | ✅     |                      |                          |
+| Invalid register form | Use a non-student email, a short password, mistmatch passwords, and a name with spaces         | An error under each field; focus moves to the first error          | ✅      | ✅     |                      |                          |
+| Name already taken    | Use a name that is already registered                                                          | The API error is shown                                             | ✅      | ✅     |                      |                          |
+| Invalid venue form    | Leave the name empty, set price 0, use an image URL without http                               | An error under each field; nothing is sent                         | ✅      | ✅     |                      |                          |
+| Booked dates          | Try to select a range across booked dates                                                      | Not possible, or a clear message is shown                          | ✅      | ✅     |                      |                          |
+| Too many guests       | Try more guests than maxGuests                                                                 | The + button disables at the maxGuests limit                       | ✅      | ✅     |                      |                          |
+| Checkout day          | Book a stay that starts on another booking's end date                                          | The checkout day can be picked as the start date of a new booking. | ❌      | ❌     | See B8 in bug report | B8 fixed and retested ✅ |
+| Broken avatar URL     | Save a non-image URL as the avatar                                                             | the API error is shown; initials stay                              | ✅      | ✅     |                      |                          |
+| Protected pages       | Open `/profile` and `/venues/create` without being logged in, try to edit someone else's venue | Redirected to the login page, or a "not allowed" message is shown  | ❌      | ❌     | See B9 in bug report | B9 fixed and retested ✅ |
+| No network            | DevTools --> Offline, then load venues                                                         | "Could not reach server" message                                   | ✅      | ✅     |                      |                          |
 
 ## Accessibility and responsive checks
 
 | Check                                                  | Expected result                                              | Result                                                                                                                                                                                                                   | Notes |
 | ------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
 | Keyboard only: menu, search, calendar, booking, popups | Everything is reachable; focus is visible; Esc closes popups | ✅ Menu, search, calendar, booking and popups all reachable with Tab, Space and Enter. Focus is always visible, and Esc closes popups.                                                                                   |       |
-| Lighthouse accessibility score (home, venue, profile)  | 90+                                                          | See Lighthouse report below                                                                                                                                                                                              |       |
-| W3C HTML validator                                     | No errors                                                    | No errors. Only info messages about trailing slashes on void elements, which React/Next.js generates.                                                                                                                    |       |
+| Lighthouse accessibility score (home, venue, profile)  | 90+                                                          | ✅ 98 to 100, all 100 after fixes. See Lighthouse report below.                                                                                                                                                          |       |
+| W3C HTML validator                                     | No errors                                                    | ✅ No errors. Only info messages about trailing slashes on void elements, which React/Next.js generates.                                                                                                                 |       |
 | WAVE on the main pages                                 | No errors                                                    | ✅ 0 errors and 0 alerts on all main pages, AIM score 10/10. One contrast error on the home hero heading was a false positive (white text on a dark image overlay), fixed by adding a navy background colour to the hero |       |
-| 375px, 768px, 1024px viewport widths                   | No horizontal scroll; nothing cut off                        | See B10 in bug report                                                                                                                                                                                                    |       |
+| 375px, 768px, 1024px viewport widths                   | No horizontal scroll; nothing cut off                        | ✅ Checked at 375, 768, 1024px. Fixed in B10 in bug report                                                                                                                                                               |       |
 
 ---
 
@@ -95,28 +95,28 @@ Ran in Chrome DevTools in an incognito window, on the deployed site.
 
 Scores from the first run. See Fixed after testing for retest results.
 
-| Page                | Device  | Performance | Accessibility | Best practices | SEO   |
-| ------------------- | ------- | ----------- | ------------- | -------------- | ----- |
-| Home `/`            | Desktop | `100`       | `100`         | `100`          | `100` |
-| Home `/`            | Mobile  | `89`        | `100`         | `100`          | `100` |
-| Venues `/venues`    | Desktop | `98`        | `98`          | `100`          | `100` |
-| Venues `/venues`    | Mobile  | `87`        | `98`          | `100`          | `100` |
-| Venue `/venues/:id` | Desktop | `98`        | `100`         | `100`          | `91`  |
-| Venue `/venues/:id` | Mobile  | `89`        | `100`         | `100`          | `91`  |
-| Profile `/profile`  | Desktop | `98`        | `100`         | `100`          | `100` |
-| Profile `/profile`  | Mobile  | `81`        | `98`          | `100`          | `100` |
+| Page                | Device  | Performance | Accessibility             | Best practices | SEO                       |
+| ------------------- | ------- | ----------- | ------------------------- | -------------- | ------------------------- |
+| Home `/`            | Desktop | `100`       | `100`                     | `100`          | `100`                     |
+| Home `/`            | Mobile  | `89`        | `100`                     | `100`          | `100`                     |
+| Venues `/venues`    | Desktop | `98`        | `98` to `100` after fixes | `100`          | `100`                     |
+| Venues `/venues`    | Mobile  | `87`        | `98` to `100` after fixes | `100`          | `100`                     |
+| Venue `/venues/:id` | Desktop | `98`        | `100`                     | `100`          | `91` to `100` after fixes |
+| Venue `/venues/:id` | Mobile  | `89`        | `100`                     | `100`          | `91` to `100` after fixes |
+| Profile `/profile`  | Desktop | `98`        | `100`                     | `100`          | `100`                     |
+| Profile `/profile`  | Mobile  | `81`        | `98` to `100` after fixes | `100`          | `100`                     |
 
 **Fixed after testing**
 
 | Page                                 | Issue found                                                                            | Fix                                                                           | Result                              |
 | ------------------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------- |
 | Profile `/profile`                   | Layout shift (CLS 0.18): the footer jumped twice while the profile and bookings loaded | Gave the page a minimum height in every loading state                         | Layout shift gone, performance `87` |
-| Venue `/venues/:id`                  | SEO 91: missing meta description for a venue without a description                     | Fallback description, and metadata rendered in the `head` (`htmlLimitedBots`) | SEO 100                             |
-| Venues `/venues`, Profile `/profile` | Accessibility 98: headings skipped from `h1` to `h3`                                   | Venue cards use `h2` when they sit directly under the page heading            | Accessibility 100                   |
+| Venue `/venues/:id`                  | SEO 91: missing meta description for a venue without a description                     | Fallback description, and metadata rendered in the `head` (`htmlLimitedBots`) | ✅ SEO 100                          |
+| Venues `/venues`, Profile `/profile` | Accessibility 98: headings skipped from `h1` to `h3`                                   | Venue cards use `h2` when they sit directly under the page heading            | ✅ Accessibility 100                |
 
 **Known limitations**
 
-- Mobile performance (87 to 89) is mainly limited by venue images. They are user-provided external URLs loaded at full size (up to 9 MB on `/venues`). Future improvement: enable Next.js image optimisation for remote images.
+- Mobile performance (87 to 89 after fixes) is mainly limited by venue images. They are user-provided external URLs loaded at full size (up to 9 MB on `/venues`). Future improvement: enable Next.js image optimisation for remote images.
 - "Legacy JavaScript" and "Render-blocking requests" come from Next.js defaults and were left as they are.
 
 Downloaded reports: `docs/lighthouse`
