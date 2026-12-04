@@ -18,8 +18,20 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Holidaze",
+  metadataBase: new URL("https://holidaze-tone.vercel.app"),
+  title: {
+    default: "Holidaze",
+    template: "%s | Holidaze",
+  },
   description: "Find and book unique stays across Norway and beyond",
+  openGraph: {
+    siteName: "Holidaze",
+    type: "website",
+    images: ["/images/hero.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 /**

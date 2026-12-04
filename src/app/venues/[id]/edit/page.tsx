@@ -2,7 +2,7 @@ import BackLink from "@/components/ui/BackLink";
 import EditVenue from "@/components/venues/EditVenue";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Edit venue | Holidaze" };
+export const metadata: Metadata = { title: "Edit venue" };
 
 /** Edit venue page. Only the venue's owner can use the form. */
 export default async function EditVenuePage({ params }: PageProps<"/venues/[id]/edit">) {

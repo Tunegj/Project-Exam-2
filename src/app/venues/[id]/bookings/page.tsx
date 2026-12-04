@@ -2,7 +2,7 @@ import VenueBookings from "@/components/venues/VenueBookings";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Venue bookings | Holidaze",
+  title: "Venue bookings",
 };
 
 /** Bookings page for one venue. Only the venue's owner can see the list. */

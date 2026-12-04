@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LoginForm from "../../components/auth/LoginForm";
 
 export const metadata: Metadata = {
-  title: "Log in | Holidaze",
+  title: "Log in",
 };
 
 /** Login page. Shows a succecss message when coming from registration. */

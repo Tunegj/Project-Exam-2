@@ -33,10 +33,18 @@ export async function generateMetadata({ params }: VenuePageProps): Promise<Meta
   const { id } = await params;
   const venue = await loadVenue(id);
 
+  const description =
+    venue.description.trim().slice(0, 155) || `Book a stay at ${venue.name} on Holidaze.`;
+  const image = venue.media[0]?.url;
+
   return {
-    title: `${venue.name} | Holidaze`,
-    description:
-      venue.description.trim().slice(0, 155) || `Book a stay at ${venue.name} on Holidaze.`,
+    title: venue.name,
+    description,
+    openGraph: {
+      title: venue.name,
+      description,
+      ...(image && { images: [image] }),
+    },
   };
 }
 
@@ -57,8 +65,30 @@ export default async function VenuePage({ params, searchParams }: VenuePageProps
   const { city, country } = venue.location;
   const place = [city, country].filter(Boolean).join(", ") || "Location unknown";
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    name: venue.name,
+    description: venue.description,
+    image: venue.media.map((m) => m.url),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: venue.location.address,
+      addressLocality: city,
+      addressCountry: country,
+    },
+    priceRange: `${formatPrice(venue.price)} per night`,
+    ...(venue.rating > 0 && {
+      aggregateRating: { "@type": "AggregateRating", ratingValue: venue.rating, bestRating: 5 },
+    }),
+  };
+
   return (
     <div className="pt-8 md:pb-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <BackLink fallbackHref="/venues" />
       {successMessage && (
         <p

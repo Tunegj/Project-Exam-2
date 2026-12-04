@@ -3,7 +3,7 @@ import ProfileContent from "@/components/profile/ProfileContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "My profile | Holidaze",
+  title: "My profile",
 };
 
 /** Profile page. Only logged in users can see it. */

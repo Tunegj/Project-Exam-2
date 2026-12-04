@@ -3,7 +3,7 @@ import VenueSearch from "@/components/venues/VenueSearch";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Venues | Holidaze",
+  title: "Venues",
   description: "Browse holiday venues to book with Holidaze.",
 };
 

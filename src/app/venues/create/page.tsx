@@ -2,7 +2,7 @@ import BackLink from "@/components/ui/BackLink";
 import CreateVenue from "@/components/venues/CreateVenue";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Create venue | Holidaze" };
+export const metadata: Metadata = { title: "Create venue" };
 
 /** Create venue page. Only venue managers can use this form. */
 export default function CreateVenuePage() {
