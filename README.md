@@ -1,5 +1,7 @@
 # Holidaze
 
+![screenshot of Holidaze homepage](docs/images/desktop-home.png)
+
 Holidaze is a responsive venue booking site created for the Noroff Project Exam 2.
 
 The application allows all visitors to browse venues and view a calendar with available and booked dates.
@@ -35,6 +37,24 @@ Live site: [Vercel](https://holidaze-tone.vercel.app/)
 **General**
 
 - Responsive from 375px, keyboard accessible, with loading skeletons and clear error messages
+
+## Screenshots
+
+### Venue page
+
+![Venue page with gallery and booking calendar](docs/images/desktop-venue.png)
+
+### Venue manager profile
+
+![Venue manager profile](docs/images/desktop-profile.png)
+
+### Mobile
+
+<p>
+  <img src="docs/images/mobile-home.png" alt="Home page on mobile" width="250" />
+  <img src="docs/images/mobile-venue.png" alt="Venue page on mobile" width="250" />
+  <img src="docs/images/mobile-menu.png" alt="Mobile menu open" width="250" />
+</p>
 
 ## Tech Stack
 
@@ -116,7 +136,7 @@ The .env.local file should not be committed if it contains private or environmen
 - [Kanban Board](https://github.com/users/Tunegj/projects/16): epics per phase, with sub-tasks, size and priority labels, and dates.
 - [Roadmap](https://github.com/users/Tunegj/projects/16/views/4): timeline grouped by epic from October to December
 
-![Roadmap grouped by epic: docs/images/roadmap.png](docs/images/roadmap.png)
+![Roadmap grouped by epic:](docs/images/roadmap.png)
 
 ## AI Usage
 
@@ -160,9 +180,17 @@ Accessibility, Best practices and SEO: 100 on all tested pages after fixes. Perf
 
 [Lighthouse reports](docs/lighthouse/)
 
+### SEO and Sharing
+
+- Unique title and description on every page, with a title template
+- OpenGraph and Twitter tags: venue links show the venue's name, description and first image when shared (tested with opengraph.xyz)
+- JSON-LD (`LodgingBusiness`) on venue pages: Google Rich Results Test found valid structured data
+- `robots.txt` that keeps private pages out of search results
+
 ## Known Issues
 
 - Mobile performance is limited by large user-provided venue images.
+- Venue share images use the venue's first photo. These are user-provided, so the size varies and platforms crop them.
 
 ## Deployment
 
